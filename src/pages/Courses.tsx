@@ -58,7 +58,7 @@ const Courses = () => {
               <h2 className="text-3xl font-bold font-serif text-foreground mb-6">What You'll Learn</h2>
               <div className="space-y-4">
                 {[
-                  "6-day primary training with daily structured sessions",
+                  "6 days primary training with daily structured sessions",
                   "Free teacher's training included with every enrollment",
                   "Tri-strokes method for natural letter flow",
                   "The 4S's Technique: Slant, Size, Space, Shape",

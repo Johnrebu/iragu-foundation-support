@@ -104,7 +104,7 @@ const Index = () => {
 
                 <div className="mt-6 space-y-3">
                   {[
-                    "6-day structured training",
+                    "6 days structured training",
                     "Tri-strokes methodology",
                     "Personalized improvement tracking",
                     "Free teacher training included",
@@ -175,14 +175,14 @@ const Index = () => {
                   <h3 className="mb-2 font-serif text-3xl font-bold">Impressive Font+</h3>
                   <p className="mb-4 text-sm uppercase tracking-wider text-primary-foreground/70">English Cursive Handwriting</p>
                   <p className="leading-relaxed text-primary-foreground/90">
-                    A comprehensive 6-day program that takes students from basic strokes to beautiful,
+                    A comprehensive 6 days program that takes students from basic strokes to beautiful,
                     consistent cursive handwriting using our Tri-strokes method.
                   </p>
                 </div>
                 <CardContent className="flex flex-col justify-center p-8 md:p-10">
                   <div className="space-y-4">
                     {[
-                      "6-day structured training",
+                      "6 days structured training",
                       "Free teacher's training included",
                       "Tri-strokes methodology",
                       "Personalized improvement tracking",
