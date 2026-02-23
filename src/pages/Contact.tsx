@@ -22,13 +22,30 @@ const fadeUp = {
 const Contact = () => {
   const { toast } = useToast();
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const whatsappNumber = "919600800691";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const message = [
+      "Hello Dalphina Academy,",
+      "",
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      `Phone: ${form.phone || "Not provided"}`,
+      "",
+      "Message:",
+      form.message,
+    ].join("\n");
+
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
     toast({
-      title: "Message Sent!",
-      description: "Thank you for your enquiry. We'll get back to you soon.",
+      title: "Opening WhatsApp",
+      description: "Please send the prefilled message in WhatsApp to complete your enquiry.",
     });
+
     setForm({ name: "", email: "", phone: "", message: "" });
   };
 
