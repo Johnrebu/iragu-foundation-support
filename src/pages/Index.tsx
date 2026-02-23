@@ -8,8 +8,8 @@ import logo from "@/assets/dalphina-logo.jpeg";
 import { homePhotos } from "@/data/galleryPhotos";
 
 const stats = [
-  { icon: Clock, value: "6", label: "Day Program" },
-  { icon: Users, value: "1000+", label: "Students Trained" },
+  { icon: Clock, value: "6 Days", label: "Program" },
+  { icon: Users, value: "100000+", label: "Students Trained" },
   { icon: School, value: "50+", label: "Schools Covered" },
   { icon: BookOpen, value: "4", label: "S's Technique" },
 ];
