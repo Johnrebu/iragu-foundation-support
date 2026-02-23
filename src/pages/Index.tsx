@@ -8,7 +8,7 @@ import logo from "@/assets/dalphina-logo.jpeg";
 import { homePhotos } from "@/data/galleryPhotos";
 
 const stats = [
-  { icon: Clock, value: "6 Days", label: "Program" },
+  { icon: Clock, value: "6 Days Tamil and English", label: "Program" },
   { icon: Users, value: "100000+", label: "Students Trained" },
   { icon: School, value: "50+", label: "Schools Covered" },
   { icon: BookOpen, value: "4", label: "S's Technique" },
