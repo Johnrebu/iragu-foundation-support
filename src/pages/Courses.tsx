@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { CheckCircle, ArrowRight, Settings } from "lucide-react";
+import { CheckCircle, ArrowRight, Settings, FileText, ExternalLink, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Layout from "@/components/Layout";
@@ -22,6 +22,8 @@ const programSteps = [
   { step: "4", title: "Sentences", description: "Build speed while maintaining beautiful form" },
   { step: "5", title: "Improvement Sheet", description: "Track progress and celebrate transformation" },
 ];
+
+const brochurePath = "/brochures/dalphina-academy-program.pdf";
 
 const Courses = () => {
   return (
@@ -159,6 +161,55 @@ const Courses = () => {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-16">
+        <div className="container mx-auto px-4 md:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="max-w-5xl mx-auto"
+          >
+            <Card className="border-primary/15 shadow-lg overflow-hidden">
+              <div className="p-6 md:p-8 bg-primary text-primary-foreground">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <p className="text-primary-foreground/75 text-xs uppercase tracking-widest mb-2">Program PDF</p>
+                    <h2 className="text-2xl md:text-3xl font-bold font-serif flex items-center gap-2">
+                      <FileText size={24} />
+                      Dalphina Academy Brochure
+                    </h2>
+                  </div>
+                  <div className="flex flex-wrap gap-3">
+                    <Button asChild variant="outline" className="border-white/40 bg-white/10 text-white hover:bg-white/20">
+                      <a href={brochurePath} target="_blank" rel="noopener noreferrer">
+                        View PDF
+                        <ExternalLink size={16} />
+                      </a>
+                    </Button>
+                    <Button asChild className="bg-white text-primary hover:bg-white/90">
+                      <a href={brochurePath} download>
+                        Download
+                        <Download size={16} />
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+
+              <CardContent className="p-0">
+                <iframe
+                  title="Dalphina Academy Program Brochure"
+                  src={brochurePath}
+                  className="w-full h-[600px]"
+                />
+              </CardContent>
+            </Card>
+          </motion.div>
         </div>
       </section>
 
