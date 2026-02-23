@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dalphinaacademy.com/sitemap.xml
+Sitemap: https://dalphinaacademy.netlify.app/sitemap.xml
