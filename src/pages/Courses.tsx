@@ -4,6 +4,7 @@ import { CheckCircle, ArrowRight, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Layout from "@/components/Layout";
+import { coursePhotos } from "@/data/galleryPhotos";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -174,6 +175,44 @@ const Courses = () => {
               <ArrowRight size={16} />
             </Button>
           </Link>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="container mx-auto px-4 md:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold font-serif text-foreground">Workshop in Action</h2>
+            <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
+              Real classroom snapshots from our Impressive Font+ training flow.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {coursePhotos.map((photo, i) => (
+              <motion.div
+                key={photo}
+                custom={i + 1}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                className="overflow-hidden rounded-2xl shadow-md"
+              >
+                <img
+                  src={photo}
+                  alt={`Handwriting workshop photo ${i + 1}`}
+                  className="h-44 md:h-52 w-full object-cover transition-transform duration-300 hover:scale-105"
+                />
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
     </Layout>

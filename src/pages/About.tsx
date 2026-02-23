@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Target, Eye, PenTool, Ruler, MoveHorizontal, Shapes } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import Layout from "@/components/Layout";
+import { aboutPhotos } from "@/data/galleryPhotos";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -161,6 +162,44 @@ const About = () => {
                     <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
                   </CardContent>
                 </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-muted/50">
+        <div className="container mx-auto px-4 md:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="mb-12 text-center"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold font-serif text-foreground">Academy Moments</h2>
+            <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
+              A glimpse into student practice sessions and classroom experiences.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+            {aboutPhotos.map((photo, i) => (
+              <motion.div
+                key={photo}
+                custom={i + 1}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                className="overflow-hidden rounded-2xl shadow-md"
+              >
+                <img
+                  src={photo}
+                  alt={`Dalphina Academy moment ${i + 1}`}
+                  className="h-44 md:h-52 w-full object-cover transition-transform duration-300 hover:scale-105"
+                />
               </motion.div>
             ))}
           </div>

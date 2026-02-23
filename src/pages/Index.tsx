@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Layout from "@/components/Layout";
 import logo from "@/assets/dalphina-logo.jpeg";
+import { homePhotos } from "@/data/galleryPhotos";
 
 const stats = [
   { icon: Clock, value: "6", label: "Day Program" },
@@ -226,6 +227,44 @@ const Index = () => {
               </Button>
             </Link>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="container mx-auto px-4 md:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="mb-12 text-center"
+          >
+            <h2 className="font-serif text-3xl font-bold text-foreground md:text-4xl">Student Highlights</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+              Moments from our handwriting training sessions and student activities.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+            {homePhotos.map((photo, i) => (
+              <motion.div
+                key={photo}
+                custom={i + 1}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                className="overflow-hidden rounded-2xl shadow-md"
+              >
+                <img
+                  src={photo}
+                  alt={`Dalphina Academy highlight ${i + 1}`}
+                  className="h-48 w-full object-cover transition-transform duration-300 hover:scale-105 md:h-56"
+                />
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
     </Layout>
