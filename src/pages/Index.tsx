@@ -257,10 +257,22 @@ const Index = () => {
                 variants={fadeUp}
                 className="overflow-hidden rounded-2xl shadow-md"
               >
-                <img
+                <motion.img
                   src={photo}
                   alt={`Dalphina Academy highlight ${i + 1}`}
-                  className="h-48 w-full object-cover transition-transform duration-300 hover:scale-105 md:h-56"
+                  className="h-48 w-full object-cover md:h-56"
+                  animate={{
+                    x: [0, i % 2 === 0 ? -18 : 18, 0],
+                    scale: [1, 1.03, 1],
+                  }}
+                  transition={{
+                    duration: 5 + (i % 3),
+                    repeat: Infinity,
+                    repeatType: "mirror",
+                    ease: "easeInOut",
+                    delay: i * 0.35,
+                  }}
+                  whileHover={{ scale: 1.06 }}
                 />
               </motion.div>
             ))}
