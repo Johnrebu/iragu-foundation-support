@@ -4,6 +4,7 @@ import { CheckCircle, ArrowRight, Settings, FileText, ExternalLink, Download } f
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Layout from "@/components/Layout";
+import GalleryMarquee from "@/components/GalleryMarquee";
 import { coursePhotos } from "@/data/galleryPhotos";
 
 const fadeUp = {
@@ -245,37 +246,7 @@ const Courses = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {coursePhotos.map((photo, i) => (
-              <motion.div
-                key={photo}
-                custom={i + 1}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                className="overflow-hidden rounded-2xl shadow-md"
-              >
-                <motion.img
-                  src={photo}
-                  alt={`Handwriting workshop photo ${i + 1}`}
-                  className="h-44 md:h-52 w-full object-cover"
-                  animate={{
-                    x: [0, i % 2 === 0 ? -18 : 18, 0],
-                    scale: [1, 1.03, 1],
-                  }}
-                  transition={{
-                    duration: 5 + (i % 3),
-                    repeat: Infinity,
-                    repeatType: "mirror",
-                    ease: "easeInOut",
-                    delay: i * 0.35,
-                  }}
-                  whileHover={{ scale: 1.06 }}
-                />
-              </motion.div>
-            ))}
-          </div>
+          <GalleryMarquee photos={coursePhotos} altPrefix="Handwriting workshop photo" itemHeightClass="h-64 md:h-80" />
         </div>
       </section>
     </Layout>

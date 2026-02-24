@@ -4,6 +4,7 @@ import { BookOpen, Users, School, Clock, ArrowRight, PenTool, Sparkles, CheckCir
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Layout from "@/components/Layout";
+import GalleryMarquee from "@/components/GalleryMarquee";
 import logo from "@/assets/dalphina-logo.jpeg";
 import { homePhotos } from "@/data/galleryPhotos";
 
@@ -246,37 +247,7 @@ const Index = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-            {homePhotos.map((photo, i) => (
-              <motion.div
-                key={photo}
-                custom={i + 1}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                className="overflow-hidden rounded-2xl shadow-md"
-              >
-                <motion.img
-                  src={photo}
-                  alt={`Dalphina Academy highlight ${i + 1}`}
-                  className="h-48 w-full object-cover md:h-56"
-                  animate={{
-                    x: [0, i % 2 === 0 ? -18 : 18, 0],
-                    scale: [1, 1.03, 1],
-                  }}
-                  transition={{
-                    duration: 5 + (i % 3),
-                    repeat: Infinity,
-                    repeatType: "mirror",
-                    ease: "easeInOut",
-                    delay: i * 0.35,
-                  }}
-                  whileHover={{ scale: 1.06 }}
-                />
-              </motion.div>
-            ))}
-          </div>
+          <GalleryMarquee photos={homePhotos} altPrefix="Dalphina Academy highlight" itemHeightClass="h-72 md:h-80" />
         </div>
       </section>
     </Layout>
