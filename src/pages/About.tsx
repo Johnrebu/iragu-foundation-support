@@ -41,20 +41,22 @@ const About = () => {
   return (
     <Layout>
       {/* Header */}
-      <section className="bg-gradient-to-br from-primary to-primary/85 py-20 text-primary-foreground">
+      <section className="relative overflow-hidden bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-600 py-20 text-primary-foreground md:py-24">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(255,255,255,0.35),transparent_28%),radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.24),transparent_30%),radial-gradient(circle_at_50%_95%,rgba(255,207,92,0.3),transparent_28%)]" />
         <div className="container mx-auto px-4 md:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="max-w-3xl"
+            className="relative z-10 max-w-3xl"
           >
-            <p className="text-primary-foreground/70 text-sm uppercase tracking-widest mb-3">About Us</p>
-            <h1 className="text-4xl md:text-5xl font-bold font-serif">Put Pen to Papers</h1>
+            <p className="mb-3 text-sm uppercase tracking-[0.28em] text-primary-foreground/85">About Us</p>
+            <h1 className="text-4xl font-extrabold md:text-6xl">Put Pen to Papers</h1>
             <p className="mt-4 text-lg text-primary-foreground/85 max-w-xl leading-relaxed">
               Dalphina Academy was founded in 2022 in Devakottai, Sivagangai, with a mission to 
               transform handwriting through science-backed techniques.
             </p>
+            <p className="mt-3 text-2xl text-primary-foreground/95 font-signature md:text-3xl">Every child can write with confidence.</p>
           </motion.div>
         </div>
       </section>
@@ -70,11 +72,13 @@ const About = () => {
               variants={fadeUp}
               custom={0}
             >
-              <Card className="h-full border-none shadow-lg bg-primary text-primary-foreground">
-                <CardContent className="p-8">
-                  <Target className="mb-4" size={36} />
-                  <h3 className="text-2xl font-bold font-serif mb-3">Our Mission</h3>
-                  <p className="text-primary-foreground/85 leading-relaxed">
+              <Card className="h-full border border-white/70 bg-white/90 shadow-xl">
+                <CardContent className="p-6 md:p-8">
+                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                    <Target className="text-primary" size={28} />
+                  </div>
+                  <h3 className="mb-3 text-2xl font-extrabold">Our Mission</h3>
+                  <p className="leading-relaxed text-muted-foreground">
                     To make beautiful handwriting accessible to every student through structured, 
                     efficient, and enjoyable training programs that deliver visible results in just 6 days.
                   </p>
@@ -88,11 +92,13 @@ const About = () => {
               variants={fadeUp}
               custom={1}
             >
-              <Card className="h-full border-none shadow-lg bg-accent text-accent-foreground">
-                <CardContent className="p-8">
-                  <Eye className="mb-4" size={36} />
-                  <h3 className="text-2xl font-bold font-serif mb-3">Our Vision</h3>
-                  <p className="text-accent-foreground/85 leading-relaxed">
+              <Card className="h-full border border-white/70 bg-white/90 shadow-xl">
+                <CardContent className="p-6 md:p-8">
+                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-secondary/20">
+                    <Eye className="text-primary" size={28} />
+                  </div>
+                  <h3 className="mb-3 text-2xl font-extrabold">Our Vision</h3>
+                  <p className="leading-relaxed text-muted-foreground">
                     To be the leading handwriting improvement academy in India, inspiring confidence 
                     and creativity through the art of beautiful writing.
                   </p>
@@ -104,7 +110,7 @@ const About = () => {
       </section>
 
       {/* Story */}
-      <section className="py-16 bg-muted">
+      <section className="bg-muted/60 py-16">
         <div className="container mx-auto px-4 md:px-8">
           <motion.div
             initial="hidden"
@@ -114,7 +120,8 @@ const About = () => {
             custom={0}
             className="max-w-3xl mx-auto text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-serif text-foreground mb-6">Our Story</h2>
+            <h2 className="mb-3 text-3xl font-extrabold text-foreground md:text-4xl">Our Story</h2>
+            <p className="mb-6 font-script text-xl text-primary md:text-2xl">Built for clarity, speed, and style.</p>
             <p className="text-muted-foreground leading-relaxed text-lg">
               Founded in 2022 and based in the heritage town of Devakottai, Sivagangai district, 
               Dalphina Academy was born from a simple observation: handwriting is a skill that can be 
@@ -128,7 +135,7 @@ const About = () => {
       </section>
 
       {/* 4S's Technique */}
-      <section className="py-20">
+      <section className="py-16 md:py-20">
         <div className="container mx-auto px-4 md:px-8">
           <motion.div
             initial="hidden"
@@ -138,7 +145,7 @@ const About = () => {
             custom={0}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-serif text-foreground">The 4S's Technique</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground">The 4S's Technique</h2>
             <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
               Our proprietary methodology focuses on four fundamental pillars of beautiful handwriting
             </p>
@@ -154,12 +161,12 @@ const About = () => {
                 viewport={{ once: true }}
                 variants={fadeUp}
               >
-                <Card className="h-full text-center border-none shadow-md hover:shadow-xl transition-shadow group">
+                <Card className="h-full border border-white/70 bg-white/90 text-center shadow-md transition-shadow hover:shadow-xl group">
                   <CardContent className="p-6 pt-8">
                     <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                       <item.icon className="text-primary" size={28} />
                     </div>
-                    <h3 className="text-xl font-bold font-serif text-foreground mb-2">{item.title}</h3>
+                    <h3 className="mb-2 text-xl font-extrabold text-foreground">{item.title}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
                   </CardContent>
                 </Card>
@@ -169,7 +176,7 @@ const About = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-muted/50">
+      <section className="bg-muted/50 py-16 md:py-20">
         <div className="container mx-auto px-4 md:px-8">
           <motion.div
             initial="hidden"
@@ -179,7 +186,7 @@ const About = () => {
             custom={0}
             className="mb-12 text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-serif text-foreground">Academy Moments</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground">Academy Moments</h2>
             <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
               A glimpse into student practice sessions and classroom experiences.
             </p>

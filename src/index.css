@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,35 +6,35 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 220 30% 15%;
+    --background: 210 38% 98%;
+    --foreground: 220 24% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 30% 15%;
+    --card-foreground: 220 24% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 30% 15%;
+    --popover-foreground: 220 24% 12%;
 
-    --primary: 220 72% 42%;
+    --primary: 211 100% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 330 75% 55%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 197 82% 62%;
+    --secondary-foreground: 220 24% 12%;
 
-    --muted: 220 20% 96%;
-    --muted-foreground: 220 10% 45%;
+    --muted: 210 38% 95%;
+    --muted-foreground: 215 12% 40%;
 
-    --accent: 330 75% 55%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 41 95% 56%;
+    --accent-foreground: 220 24% 12%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 15% 90%;
-    --input: 220 15% 90%;
-    --ring: 220 72% 42%;
+    --border: 215 24% 88%;
+    --input: 215 24% 88%;
+    --ring: 211 100% 50%;
 
-    --radius: 0.9rem;
+    --radius: 1rem;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -47,33 +47,33 @@
   }
 
   .dark {
-    --background: 220 30% 8%;
-    --foreground: 0 0% 95%;
+    --background: 220 28% 8%;
+    --foreground: 210 40% 96%;
 
-    --card: 220 30% 12%;
-    --card-foreground: 0 0% 95%;
+    --card: 220 26% 12%;
+    --card-foreground: 210 40% 96%;
 
-    --popover: 220 30% 12%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 220 26% 12%;
+    --popover-foreground: 210 40% 96%;
 
-    --primary: 220 72% 55%;
+    --primary: 211 100% 62%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 330 75% 60%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 197 82% 62%;
+    --secondary-foreground: 220 24% 12%;
 
-    --muted: 220 20% 18%;
-    --muted-foreground: 220 10% 65%;
+    --muted: 220 18% 18%;
+    --muted-foreground: 215 16% 68%;
 
-    --accent: 330 75% 60%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 41 95% 56%;
+    --accent-foreground: 220 24% 12%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 20% 20%;
-    --input: 220 20% 20%;
-    --ring: 220 72% 55%;
+    --border: 220 18% 22%;
+    --input: 220 18% 22%;
+    --ring: 211 100% 62%;
 
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -93,12 +93,30 @@
 
   body {
     @apply bg-background text-foreground font-sans;
-    font-family: 'Open Sans', sans-serif;
-    background-image: radial-gradient(circle at 0% 0%, hsl(220 72% 42% / 0.04), transparent 40%),
-      radial-gradient(circle at 100% 0%, hsl(330 75% 55% / 0.05), transparent 35%);
+    font-family: "DM Sans", "Nunito", sans-serif;
+    background-image:
+      radial-gradient(circle at 0% 0%, hsl(211 100% 50% / 0.12), transparent 38%),
+      radial-gradient(circle at 100% 0%, hsl(197 82% 62% / 0.12), transparent 32%),
+      radial-gradient(circle at 50% 100%, hsl(41 95% 56% / 0.1), transparent 28%);
+    background-attachment: fixed;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: "Baloo 2", "Nunito", sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .font-script {
+    font-family: "Caveat", cursive;
+  }
+
+  .font-signature {
+    font-family: "Great Vibes", cursive;
+  }
+
+  .font-kids {
+    font-family: "Baloo 2", "Nunito", sans-serif;
   }
 }

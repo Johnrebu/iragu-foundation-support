@@ -16,7 +16,7 @@ const Navbar = () => {
   const location = useLocation();
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-primary/10 bg-background/80 backdrop-blur-xl">
+    <nav className="sticky top-0 z-50 border-b border-white/60 bg-background/70 backdrop-blur-xl">
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-8">
         <Link to="/" className="group flex items-center gap-3">
           <img
@@ -24,13 +24,13 @@ const Navbar = () => {
             alt="Dalphina Academy Logo"
             className="h-11 w-11 rounded-2xl object-cover ring-2 ring-primary/10 transition-transform duration-300 group-hover:scale-105"
           />
-          <span className="text-xl font-bold tracking-tight font-serif text-primary transition-colors group-hover:text-primary/80">
+          <span className="font-kids text-xl font-bold tracking-tight text-primary transition-colors group-hover:text-primary/80">
             Dalphina Academy
           </span>
         </Link>
 
         {/* Desktop */}
-        <div className="hidden items-center gap-2 rounded-full border border-primary/15 bg-white/90 p-1 shadow-sm md:flex">
+        <div className="hidden items-center gap-2 rounded-full border border-white/70 bg-white/85 p-1 shadow-sm backdrop-blur-sm md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.to}
@@ -45,7 +45,7 @@ const Navbar = () => {
             </Link>
           ))}
           <Link to="/contact">
-            <Button size="sm" className="ml-1 rounded-full bg-accent px-5 text-accent-foreground hover:bg-accent/90">
+            <Button size="sm" className="ml-1 rounded-full bg-primary px-5 text-primary-foreground hover:bg-primary/90">
               Enquire Now
             </Button>
           </Link>
@@ -53,7 +53,7 @@ const Navbar = () => {
 
         {/* Mobile toggle */}
         <button
-          className="rounded-full border border-primary/15 bg-white p-2 text-foreground md:hidden"
+          className="rounded-full border border-white/70 bg-white/90 p-2 text-foreground md:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -63,7 +63,7 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-primary/10 bg-background/95 px-4 pb-4 md:hidden">
+        <div className="border-t border-white/60 bg-background/95 px-4 pb-4 md:hidden">
           {navLinks.map((link) => (
             <Link
               key={link.to}
@@ -79,7 +79,7 @@ const Navbar = () => {
             </Link>
           ))}
           <Link to="/contact" onClick={() => setMobileOpen(false)}>
-            <Button size="sm" className="mt-3 w-full rounded-xl bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button size="sm" className="mt-3 w-full rounded-xl bg-primary text-primary-foreground hover:bg-primary/90">
               Enquire Now
             </Button>
           </Link>

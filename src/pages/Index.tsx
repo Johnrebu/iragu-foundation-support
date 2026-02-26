@@ -27,9 +27,9 @@ const fadeUp = {
 const Index = () => {
   return (
     <Layout>
-      <section className="relative isolate overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(220,70%,33%)_45%,hsl(var(--accent))_100%)] text-primary-foreground">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,hsl(330,90%,65%,0.2),transparent_30%),radial-gradient(circle_at_80%_10%,hsl(210,95%,70%,0.18),transparent_35%)]" />
-        <div className="container relative z-10 mx-auto grid min-h-[86vh] items-center gap-10 px-4 py-20 md:px-8 lg:grid-cols-2">
+      <section className="relative isolate overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(215,88%,42%)_45%,hsl(197,84%,58%)_100%)] text-primary-foreground">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(255,255,255,0.25),transparent_30%),radial-gradient(circle_at_82%_8%,rgba(255,255,255,0.2),transparent_35%),radial-gradient(circle_at_50%_95%,rgba(255,205,92,0.24),transparent_30%)]" />
+        <div className="container relative z-10 mx-auto grid min-h-[80vh] items-center gap-10 px-4 py-20 md:min-h-[86vh] md:px-8 md:py-24 lg:grid-cols-2">
           <div className="max-w-2xl">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -49,7 +49,7 @@ const Index = () => {
             >
               Improve your
               <span className="block text-white/90">Handwriting</span>
-              <span className="block text-accent-foreground/95">in just 6 days</span>
+              <span className="block text-white/90">in just 6 days</span>
             </motion.h1>
 
             <motion.p
@@ -61,6 +61,7 @@ const Index = () => {
               Master beautiful handwriting with our scientifically designed Impressive Font+ program,
               powered by the 4S's Technique - Slant, Size, Space and Shape.
             </motion.p>
+            <p className="mt-3 text-2xl text-primary-foreground/95 font-signature md:text-3xl">Where beautiful writing begins.</p>
 
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -68,17 +69,17 @@ const Index = () => {
               transition={{ duration: 0.55, delay: 0.3 }}
               className="mt-8 flex flex-col gap-4 sm:flex-row"
             >
-              <Link to="/contact">
-                <Button size="lg" className="rounded-full bg-white px-8 text-primary shadow-xl hover:bg-white/90">
+              <Link to="/contact" className="w-full sm:w-auto">
+                <Button size="lg" className="w-full rounded-full bg-white px-8 text-primary shadow-xl hover:bg-white/90 sm:w-auto">
                   <PenTool size={18} />
                   Enquire Now
                 </Button>
               </Link>
-              <Link to="/courses">
+              <Link to="/courses" className="w-full sm:w-auto">
                 <Button
                   size="lg"
                   variant="outline"
-                  className="rounded-full border-white/40 bg-white/10 px-8 text-white hover:bg-white/20"
+                  className="w-full rounded-full border-white/40 bg-white/10 px-8 text-white hover:bg-white/20 sm:w-auto"
                 >
                   Explore Courses
                   <ArrowRight size={18} />
@@ -93,8 +94,8 @@ const Index = () => {
             transition={{ duration: 0.55, delay: 0.15 }}
             className="mx-auto w-full max-w-md"
           >
-            <Card className="border-white/20 bg-white/10 shadow-2xl backdrop-blur">
-              <CardContent className="p-8">
+              <Card className="border border-white/35 bg-white/15 shadow-2xl backdrop-blur-md">
+              <CardContent className="p-6 md:p-8">
                 <div className="flex items-center gap-4">
                   <img src={logo} alt="Dalphina Academy" className="h-16 w-16 rounded-2xl object-cover ring-2 ring-white/35" />
                   <div>
@@ -134,7 +135,7 @@ const Index = () => {
                 viewport={{ once: true }}
                 variants={fadeUp}
               >
-                <Card className="h-full border-primary/10 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <Card className="h-full border border-white/70 bg-white/90 shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
                   <CardContent className="p-6 text-center">
                     <stat.icon className="mx-auto mb-3 text-primary" size={30} />
                     <p className="font-serif text-3xl font-bold text-foreground md:text-4xl">{stat.value}</p>
@@ -147,7 +148,7 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-16 md:py-20">
         <div className="container mx-auto px-4 md:px-8">
           <motion.div
             initial="hidden"
@@ -157,10 +158,11 @@ const Index = () => {
             custom={0}
             className="mb-12 text-center"
           >
-            <h2 className="font-serif text-3xl font-bold text-foreground md:text-4xl">Our Signature Program</h2>
+            <h2 className="text-3xl font-extrabold text-foreground md:text-4xl">Our Signature Program</h2>
             <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
               Transform your handwriting with our structured and proven methodology.
             </p>
+            <p className="mt-2 font-script text-xl text-primary md:text-2xl">Simple method. Big transformation.</p>
           </motion.div>
 
           <motion.div
@@ -170,9 +172,9 @@ const Index = () => {
             variants={fadeUp}
             custom={1}
           >
-            <Card className="mx-auto max-w-5xl overflow-hidden border-primary/10 shadow-xl">
+            <Card className="mx-auto max-w-5xl overflow-hidden border border-white/70 bg-white/90 shadow-xl">
               <div className="grid md:grid-cols-2">
-                <div className="bg-[linear-gradient(150deg,hsl(var(--primary)),hsl(var(--accent)))] p-8 text-primary-foreground md:p-10">
+                <div className="bg-[linear-gradient(150deg,hsl(var(--primary)),hsl(197,84%,58%))] p-8 text-primary-foreground md:p-10">
                   <h3 className="mb-2 font-serif text-3xl font-bold">Impressive Font+</h3>
                   <p className="mb-4 text-sm uppercase tracking-wider text-primary-foreground/70">English Cursive Handwriting</p>
                   <p className="leading-relaxed text-primary-foreground/90">
@@ -207,7 +209,8 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="bg-accent py-16">
+      <section className="relative overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(215,88%,42%)_52%,hsl(197,84%,58%)_100%)] py-14 md:py-16">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(255,255,255,0.22),transparent_30%),radial-gradient(circle_at_78%_8%,rgba(255,255,255,0.2),transparent_28%)]" />
         <div className="container mx-auto px-4 text-center md:px-8">
           <motion.div
             initial="hidden"
@@ -215,15 +218,17 @@ const Index = () => {
             viewport={{ once: true }}
             variants={fadeUp}
             custom={0}
+            className="relative z-10"
           >
-            <h2 className="font-serif text-3xl font-bold text-accent-foreground md:text-4xl">
+            <h2 className="text-3xl font-extrabold text-white md:text-4xl">
               Ready to Transform Your Handwriting?
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-accent-foreground/80">
+            <p className="mx-auto mt-3 max-w-xl text-white/85">
               Join thousands of students who have already improved their handwriting with Dalphina Academy.
             </p>
+            <p className="mt-2 font-script text-xl text-white md:text-2xl">Give your child a confident pen.</p>
             <Link to="/contact">
-              <Button size="lg" className="mt-6 rounded-full bg-primary px-10 text-primary-foreground shadow-lg hover:bg-primary/90">
+              <Button size="lg" className="mt-6 rounded-full bg-white px-10 text-primary shadow-lg hover:bg-white/90">
                 Get Started Today
               </Button>
             </Link>
@@ -231,7 +236,7 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-16 md:py-20">
         <div className="container mx-auto px-4 md:px-8">
           <motion.div
             initial="hidden"

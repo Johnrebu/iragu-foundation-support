@@ -53,19 +53,21 @@ const Contact = () => {
   return (
     <Layout>
       {/* Header */}
-      <section className="bg-gradient-to-br from-primary to-primary/85 py-20 text-primary-foreground">
+      <section className="relative overflow-hidden bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-600 py-20 text-primary-foreground md:py-24">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(255,255,255,0.35),transparent_28%),radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.24),transparent_30%),radial-gradient(circle_at_50%_95%,rgba(255,207,92,0.3),transparent_28%)]" />
         <div className="container mx-auto px-4 md:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="max-w-3xl"
+            className="relative z-10 max-w-3xl"
           >
-            <p className="text-primary-foreground/70 text-sm uppercase tracking-widest mb-3">Get In Touch</p>
-            <h1 className="text-4xl md:text-5xl font-bold font-serif">Contact Us</h1>
+            <p className="mb-3 text-sm uppercase tracking-[0.28em] text-primary-foreground/85">Get In Touch</p>
+            <h1 className="font-kids text-4xl font-extrabold md:text-6xl">Contact Us</h1>
             <p className="mt-4 text-lg text-primary-foreground/85 max-w-xl leading-relaxed">
               Have questions about our programs? We'd love to hear from you.
             </p>
+            <p className="mt-3 text-2xl text-primary-foreground/95 font-signature md:text-3xl">Let your child write beautifully.</p>
           </motion.div>
         </div>
       </section>
@@ -73,7 +75,7 @@ const Contact = () => {
       {/* Contact Content */}
       <section className="py-16">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+          <div className="grid max-w-5xl gap-8 md:grid-cols-2 md:gap-10 mx-auto">
             {/* Form */}
             <motion.div
               initial="hidden"
@@ -82,23 +84,24 @@ const Contact = () => {
               variants={fadeUp}
               custom={0}
             >
-              <Card className="border-none shadow-lg">
-                <CardContent className="p-8">
-                  <h2 className="text-2xl font-bold font-serif text-foreground mb-6">Send us a Message</h2>
+              <Card className="border border-white/70 bg-white/85 shadow-xl backdrop-blur-sm">
+                <CardContent className="p-6 md:p-8">
+                  <h2 className="mb-2 text-2xl font-extrabold text-foreground">Send us a Message</h2>
+                  <p className="mb-6 font-script text-xl text-primary md:text-2xl">We reply quickly on WhatsApp.</p>
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
-                      <Label htmlFor="name">Full Name</Label>
+                      <Label htmlFor="name" className="font-kids">Full Name</Label>
                       <Input
                         id="name"
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         placeholder="Your name"
                         required
-                        className="mt-1"
+                        className="mt-1 border-border/70 bg-white/95"
                       />
                     </div>
                     <div>
-                      <Label htmlFor="email">Email</Label>
+                      <Label htmlFor="email" className="font-kids">Email</Label>
                       <Input
                         id="email"
                         type="email"
@@ -106,22 +109,22 @@ const Contact = () => {
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
                         placeholder="your@email.com"
                         required
-                        className="mt-1"
+                        className="mt-1 border-border/70 bg-white/95"
                       />
                     </div>
                     <div>
-                      <Label htmlFor="phone">Phone</Label>
+                      <Label htmlFor="phone" className="font-kids">Phone</Label>
                       <Input
                         id="phone"
                         type="tel"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         placeholder="+91 XXXXXXXXXX"
-                        className="mt-1"
+                        className="mt-1 border-border/70 bg-white/95"
                       />
                     </div>
                     <div>
-                      <Label htmlFor="message">Message</Label>
+                      <Label htmlFor="message" className="font-kids">Message</Label>
                       <Textarea
                         id="message"
                         value={form.message}
@@ -129,10 +132,10 @@ const Contact = () => {
                         placeholder="Tell us about your requirements..."
                         rows={4}
                         required
-                        className="mt-1"
+                        className="mt-1 border-border/70 bg-white/95"
                       />
                     </div>
-                    <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+                    <Button type="submit" className="w-full rounded-xl bg-primary text-primary-foreground shadow-md transition-transform hover:scale-[1.01] hover:bg-primary/90">
                       <Send size={16} />
                       Send Message
                     </Button>
@@ -151,14 +154,14 @@ const Contact = () => {
               className="space-y-6"
             >
               <div>
-                <h2 className="text-2xl font-bold font-serif text-foreground mb-6">Contact Information</h2>
+                <h2 className="mb-6 text-2xl font-extrabold text-foreground">Contact Information</h2>
                 <div className="space-y-5">
                   <div className="flex items-start gap-4">
-                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0 shadow-sm">
                       <MapPin className="text-primary" size={20} />
                     </div>
                     <div>
-                      <p className="font-semibold text-foreground">Address</p>
+                      <p className="font-kids text-lg font-bold text-foreground">Address</p>
                       <p className="text-sm text-muted-foreground mt-1">
                         54, Kamachi Amman Near, 1st Annasalai,<br />
                         Devakottai, Sivagangai-630 302
@@ -166,22 +169,22 @@ const Contact = () => {
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0 shadow-sm">
                       <Phone className="text-primary" size={20} />
                     </div>
                     <div>
-                      <p className="font-semibold text-foreground">Phone</p>
+                      <p className="font-kids text-lg font-bold text-foreground">Phone</p>
                       <a href="tel:+919600800691" className="text-sm text-muted-foreground hover:text-primary transition-colors mt-1 block">
                         +91 9600800691
                       </a>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0 shadow-sm">
                       <Mail className="text-primary" size={20} />
                     </div>
                     <div>
-                      <p className="font-semibold text-foreground">Email</p>
+                      <p className="font-kids text-lg font-bold text-foreground">Email</p>
                       <a href="mailto:dalphinaacademy@gmail.com" className="text-sm text-muted-foreground hover:text-primary transition-colors mt-1 block">
                         dalphinaacademy@gmail.com
                       </a>
@@ -191,7 +194,7 @@ const Contact = () => {
               </div>
 
               {/* Google Map */}
-              <Card className="border-none shadow-lg overflow-hidden">
+              <Card className="overflow-hidden border border-white/70 bg-white/85 shadow-xl backdrop-blur-sm">
                 <iframe
                   title="Dalphina Academy Location"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3934.8!2d78.8833!3d9.9478!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwNTYnNTIuMSJOIDc4wrA1Myc0Mi4xIkU!5e0!3m2!1sen!2sin!4v1700000000000"
@@ -219,7 +222,7 @@ const Contact = () => {
             custom={0}
             className="text-center mb-10"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-serif text-foreground">Visit Us</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground">Visit Us</h2>
             <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
               A quick look at our academy environment and student engagement.
             </p>
