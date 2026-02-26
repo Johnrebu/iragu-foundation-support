@@ -29,7 +29,7 @@ const Index = () => {
     <Layout>
       <section className="relative isolate overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(215,88%,42%)_45%,hsl(197,84%,58%)_100%)] text-primary-foreground">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(255,255,255,0.25),transparent_30%),radial-gradient(circle_at_82%_8%,rgba(255,255,255,0.2),transparent_35%),radial-gradient(circle_at_50%_95%,rgba(255,205,92,0.24),transparent_30%)]" />
-        <div className="container relative z-10 mx-auto grid min-h-[80vh] items-center gap-10 px-4 py-20 md:min-h-[86vh] md:px-8 md:py-24 lg:grid-cols-2">
+        <div className="container relative z-10 mx-auto grid min-h-[80vh] items-center gap-10 px-4 py-20 sm:px-6 md:min-h-[86vh] md:py-24 lg:grid-cols-2 lg:px-8">
           <div className="max-w-2xl">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -45,7 +45,7 @@ const Index = () => {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1 }}
-              className="text-4xl font-bold leading-tight font-serif md:text-6xl lg:text-7xl"
+              className="text-4xl font-extrabold leading-tight font-serif md:text-5xl lg:text-6xl xl:text-7xl"
             >
               Improve your
               <span className="block text-white/90">Handwriting</span>
@@ -70,7 +70,7 @@ const Index = () => {
               className="mt-8 flex flex-col gap-4 sm:flex-row"
             >
               <Link to="/contact" className="w-full sm:w-auto">
-                <Button size="lg" className="w-full rounded-full bg-white px-8 text-primary shadow-xl hover:bg-white/90 sm:w-auto">
+                <Button size="lg" className="h-11 w-full rounded-full bg-white px-8 text-primary shadow-xl hover:bg-white/90 sm:w-auto">
                   <PenTool size={18} />
                   Enquire Now
                 </Button>
@@ -79,7 +79,7 @@ const Index = () => {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="w-full rounded-full border-white/40 bg-white/10 px-8 text-white hover:bg-white/20 sm:w-auto"
+                  className="h-11 w-full rounded-full border-white/40 bg-white/10 px-8 text-white hover:bg-white/20 sm:w-auto"
                 >
                   Explore Courses
                   <ArrowRight size={18} />
@@ -94,13 +94,13 @@ const Index = () => {
             transition={{ duration: 0.55, delay: 0.15 }}
             className="mx-auto w-full max-w-md"
           >
-              <Card className="border border-white/35 bg-white/15 shadow-2xl backdrop-blur-md">
+            <Card className="border border-white/35 bg-white/15 shadow-2xl backdrop-blur-md">
               <CardContent className="p-6 md:p-8">
                 <div className="flex items-center gap-4">
                   <img src={logo} alt="Dalphina Academy" className="h-16 w-16 rounded-2xl object-cover ring-2 ring-white/35" />
                   <div>
                     <p className="text-sm uppercase tracking-widest text-white/70">Signature Program</p>
-                    <h3 className="font-serif text-2xl font-bold text-white">Impressive Font+</h3>
+                    <h3 className="font-serif text-2xl font-extrabold text-white">Impressive Font+</h3>
                   </div>
                 </div>
 
@@ -124,8 +124,8 @@ const Index = () => {
       </section>
 
       <section className="bg-muted/60 py-16">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
             {stats.map((stat, i) => (
               <motion.div
                 key={stat.label}
@@ -138,7 +138,7 @@ const Index = () => {
                 <Card className="h-full border border-white/70 bg-white/90 shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
                   <CardContent className="p-6 text-center">
                     <stat.icon className="mx-auto mb-3 text-primary" size={30} />
-                    <p className="font-serif text-3xl font-bold text-foreground md:text-4xl">{stat.value}</p>
+                    <p className="font-serif text-3xl font-extrabold text-foreground md:text-4xl">{stat.value}</p>
                     <p className="mt-1 text-sm text-muted-foreground">{stat.label}</p>
                   </CardContent>
                 </Card>
@@ -149,7 +149,7 @@ const Index = () => {
       </section>
 
       <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -173,9 +173,9 @@ const Index = () => {
             custom={1}
           >
             <Card className="mx-auto max-w-5xl overflow-hidden border border-white/70 bg-white/90 shadow-xl">
-              <div className="grid md:grid-cols-2">
+              <div className="grid lg:grid-cols-2">
                 <div className="bg-[linear-gradient(150deg,hsl(var(--primary)),hsl(197,84%,58%))] p-8 text-primary-foreground md:p-10">
-                  <h3 className="mb-2 font-serif text-3xl font-bold">Impressive Font+</h3>
+                  <h3 className="mb-2 font-serif text-3xl font-extrabold">Impressive Font+</h3>
                   <p className="mb-4 text-sm uppercase tracking-wider text-primary-foreground/70">English Cursive Handwriting</p>
                   <p className="leading-relaxed text-primary-foreground/90">
                     A comprehensive 6 days program that takes students from basic strokes to beautiful,
@@ -197,7 +197,7 @@ const Index = () => {
                     ))}
                   </div>
                   <Link to="/courses" className="mt-7 inline-block">
-                    <Button className="rounded-full bg-primary px-6 hover:bg-primary/90">
+                    <Button className="h-11 rounded-full bg-primary px-6 hover:bg-primary/90">
                       Learn More
                       <ArrowRight size={16} />
                     </Button>
@@ -211,7 +211,7 @@ const Index = () => {
 
       <section className="relative overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(215,88%,42%)_52%,hsl(197,84%,58%)_100%)] py-14 md:py-16">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(255,255,255,0.22),transparent_30%),radial-gradient(circle_at_78%_8%,rgba(255,255,255,0.2),transparent_28%)]" />
-        <div className="container mx-auto px-4 text-center md:px-8">
+        <div className="container mx-auto px-4 text-center sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -228,7 +228,7 @@ const Index = () => {
             </p>
             <p className="mt-2 font-script text-xl text-white md:text-2xl">Give your child a confident pen.</p>
             <Link to="/contact">
-              <Button size="lg" className="mt-6 rounded-full bg-white px-10 text-primary shadow-lg hover:bg-white/90">
+              <Button size="lg" className="mt-6 h-11 rounded-full bg-white px-10 text-primary shadow-lg hover:bg-white/90">
                 Get Started Today
               </Button>
             </Link>
@@ -237,7 +237,7 @@ const Index = () => {
       </section>
 
       <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -246,7 +246,7 @@ const Index = () => {
             custom={0}
             className="mb-12 text-center"
           >
-            <h2 className="font-serif text-3xl font-bold text-foreground md:text-4xl">Student Highlights</h2>
+            <h2 className="text-3xl font-extrabold text-foreground md:text-4xl">Student Highlights</h2>
             <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
               Moments from our handwriting training sessions and student activities.
             </p>

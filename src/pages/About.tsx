@@ -43,7 +43,7 @@ const About = () => {
       {/* Header */}
       <section className="relative overflow-hidden bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-600 py-20 text-primary-foreground md:py-24">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(255,255,255,0.35),transparent_28%),radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.24),transparent_30%),radial-gradient(circle_at_50%_95%,rgba(255,207,92,0.3),transparent_28%)]" />
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -51,7 +51,7 @@ const About = () => {
             className="relative z-10 max-w-3xl"
           >
             <p className="mb-3 text-sm uppercase tracking-[0.28em] text-primary-foreground/85">About Us</p>
-            <h1 className="text-4xl font-extrabold md:text-6xl">Put Pen to Papers</h1>
+            <h1 className="text-4xl font-extrabold md:text-5xl lg:text-6xl">Put Pen to Papers</h1>
             <p className="mt-4 text-lg text-primary-foreground/85 max-w-xl leading-relaxed">
               Dalphina Academy was founded in 2022 in Devakottai, Sivagangai, with a mission to 
               transform handwriting through science-backed techniques.
@@ -63,8 +63,8 @@ const About = () => {
 
       {/* Mission & Vision */}
       <section className="py-16">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid max-w-4xl gap-8 lg:grid-cols-2 mx-auto">
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -111,7 +111,7 @@ const About = () => {
 
       {/* Story */}
       <section className="bg-muted/60 py-16">
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -136,7 +136,7 @@ const About = () => {
 
       {/* 4S's Technique */}
       <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -177,7 +177,7 @@ const About = () => {
       </section>
 
       <section className="bg-muted/50 py-16 md:py-20">
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"

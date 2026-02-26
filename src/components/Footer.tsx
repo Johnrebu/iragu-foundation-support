@@ -6,9 +6,9 @@ const Footer = () => {
   return (
     <footer className="relative overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(215,88%,42%)_52%,hsl(197,84%,58%)_100%)] text-primary-foreground">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_12%,rgba(255,255,255,0.2),transparent_36%),radial-gradient(circle_at_88%_0%,rgba(255,255,255,0.18),transparent_30%),radial-gradient(circle_at_50%_100%,rgba(255,205,92,0.22),transparent_30%)]" />
-      <div className="container relative z-10 mx-auto px-4 py-14 md:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
-          <div>
+      <div className="container relative z-10 mx-auto px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
+          <div className="md:col-span-2 lg:col-span-1">
             <div className="mb-4 flex items-center gap-3">
               <img src={logo} alt="Dalphina Academy" className="h-11 w-11 rounded-2xl object-cover ring-2 ring-white/20" />
               <span className="font-kids text-xl font-bold">Dalphina Academy</span>

@@ -32,7 +32,7 @@ const Courses = () => {
       {/* Header */}
       <section className="relative overflow-hidden bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-600 py-20 text-primary-foreground md:py-24">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(255,255,255,0.35),transparent_28%),radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.24),transparent_30%),radial-gradient(circle_at_50%_95%,rgba(255,207,92,0.3),transparent_28%)]" />
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -40,7 +40,7 @@ const Courses = () => {
             className="relative z-10 max-w-3xl"
           >
             <p className="mb-3 text-sm uppercase tracking-[0.28em] text-primary-foreground/85">Our Courses</p>
-            <h1 className="text-4xl font-extrabold md:text-6xl">Impressive Font+</h1>
+            <h1 className="text-4xl font-extrabold md:text-5xl lg:text-6xl">Impressive Font+</h1>
             <p className="mt-4 text-lg text-primary-foreground/85 max-w-xl leading-relaxed">
               Our flagship English Cursive handwriting program designed to transform your writing in just 6 days.
             </p>
@@ -51,8 +51,8 @@ const Courses = () => {
 
       {/* Course Details */}
       <section className="py-16">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="grid max-w-5xl gap-8 md:grid-cols-2 md:gap-10 mx-auto">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid max-w-5xl gap-8 lg:grid-cols-2 lg:gap-10 mx-auto">
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -125,7 +125,7 @@ const Courses = () => {
 
       {/* Program Structure */}
       <section className="bg-muted/60 py-16">
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -168,7 +168,7 @@ const Courses = () => {
       </section>
 
       <section className="py-16">
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -188,13 +188,13 @@ const Courses = () => {
                     </h2>
                   </div>
                   <div className="flex flex-wrap gap-3">
-                    <Button asChild variant="outline" className="border-white/40 bg-white/10 text-white hover:bg-white/20">
+                    <Button asChild variant="outline" className="h-10 rounded-full border-white/40 bg-white/10 text-white hover:bg-white/20">
                       <a href={brochurePath} target="_blank" rel="noopener noreferrer">
                         View PDF
                         <ExternalLink size={16} />
                       </a>
                     </Button>
-                    <Button asChild className="bg-white text-primary hover:bg-white/90">
+                    <Button asChild className="h-10 rounded-full bg-white text-primary hover:bg-white/90">
                       <a href={brochurePath} download>
                         Download
                         <Download size={16} />
@@ -219,14 +219,14 @@ const Courses = () => {
       {/* CTA */}
       <section className="relative overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(215,88%,42%)_52%,hsl(197,84%,58%)_100%)] py-14 text-center text-white md:py-16">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(255,255,255,0.22),transparent_30%),radial-gradient(circle_at_78%_8%,rgba(255,255,255,0.2),transparent_28%)]" />
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-extrabold">Start Your Transformation</h2>
           <p className="mx-auto mt-3 max-w-xl text-white/85">
             Enroll in Impressive Font+ today and see visible improvement in just 6 days.
           </p>
           <p className="mt-2 font-script text-xl text-white md:text-2xl">Practice. Precision. Progress.</p>
           <Link to="/contact">
-            <Button size="lg" className="mt-6 w-full bg-white px-10 text-primary hover:bg-white/90 sm:w-auto">
+            <Button size="lg" className="mt-6 h-11 w-full rounded-full bg-white px-10 text-primary hover:bg-white/90 sm:w-auto">
               Enquire Now
               <ArrowRight size={16} />
             </Button>
@@ -234,8 +234,8 @@ const Courses = () => {
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="container mx-auto px-4 md:px-8">
+      <section className="py-16 md:py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"

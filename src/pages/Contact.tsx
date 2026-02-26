@@ -55,7 +55,7 @@ const Contact = () => {
       {/* Header */}
       <section className="relative overflow-hidden bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-600 py-20 text-primary-foreground md:py-24">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(255,255,255,0.35),transparent_28%),radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.24),transparent_30%),radial-gradient(circle_at_50%_95%,rgba(255,207,92,0.3),transparent_28%)]" />
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -63,7 +63,7 @@ const Contact = () => {
             className="relative z-10 max-w-3xl"
           >
             <p className="mb-3 text-sm uppercase tracking-[0.28em] text-primary-foreground/85">Get In Touch</p>
-            <h1 className="font-kids text-4xl font-extrabold md:text-6xl">Contact Us</h1>
+            <h1 className="font-kids text-4xl font-extrabold md:text-5xl lg:text-6xl">Contact Us</h1>
             <p className="mt-4 text-lg text-primary-foreground/85 max-w-xl leading-relaxed">
               Have questions about our programs? We'd love to hear from you.
             </p>
@@ -74,8 +74,8 @@ const Contact = () => {
 
       {/* Contact Content */}
       <section className="py-16">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="grid max-w-5xl gap-8 md:grid-cols-2 md:gap-10 mx-auto">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid max-w-5xl gap-8 lg:grid-cols-2 lg:gap-10 mx-auto">
             {/* Form */}
             <motion.div
               initial="hidden"
@@ -135,7 +135,7 @@ const Contact = () => {
                         className="mt-1 border-border/70 bg-white/95"
                       />
                     </div>
-                    <Button type="submit" className="w-full rounded-xl bg-primary text-primary-foreground shadow-md transition-transform hover:scale-[1.01] hover:bg-primary/90">
+                    <Button type="submit" className="h-11 w-full rounded-xl bg-primary text-primary-foreground shadow-md transition-transform hover:scale-[1.01] hover:bg-primary/90">
                       <Send size={16} />
                       Send Message
                     </Button>
@@ -212,8 +212,8 @@ const Contact = () => {
         </div>
       </section>
 
-      <section className="pb-20">
-        <div className="container mx-auto px-4 md:px-8">
+      <section className="pb-16 md:pb-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"

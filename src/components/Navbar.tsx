@@ -17,7 +17,7 @@ const Navbar = () => {
 
   return (
     <nav className="sticky top-0 z-50 border-b border-white/60 bg-background/70 backdrop-blur-xl">
-      <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-8">
+      <div className="container mx-auto flex h-18 items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
         <Link to="/" className="group flex items-center gap-3">
           <img
             src={logo}
@@ -30,7 +30,7 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop */}
-        <div className="hidden items-center gap-2 rounded-full border border-white/70 bg-white/85 p-1 shadow-sm backdrop-blur-sm md:flex">
+        <div className="hidden items-center gap-2 rounded-full border border-white/70 bg-white/85 p-1 shadow-sm backdrop-blur-sm lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.to}
@@ -53,7 +53,7 @@ const Navbar = () => {
 
         {/* Mobile toggle */}
         <button
-          className="rounded-full border border-white/70 bg-white/90 p-2 text-foreground md:hidden"
+          className="rounded-full border border-white/70 bg-white/90 p-2 text-foreground lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -63,7 +63,7 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-white/60 bg-background/95 px-4 pb-4 md:hidden">
+        <div className="border-t border-white/60 bg-background/95 px-4 pb-4 sm:px-6 lg:hidden">
           {navLinks.map((link) => (
             <Link
               key={link.to}
