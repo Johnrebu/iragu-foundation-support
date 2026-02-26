@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import Layout from "@/components/Layout";
 import GalleryMarquee from "@/components/GalleryMarquee";
+import ScrollSection from "@/components/ScrollSection";
 import { contactPhotos } from "@/data/galleryPhotos";
 
 const fadeUp = {
@@ -73,7 +74,7 @@ const Contact = () => {
       </section>
 
       {/* Contact Content */}
-      <section className="py-16">
+      <ScrollSection className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid max-w-5xl gap-8 lg:grid-cols-2 lg:gap-10 mx-auto">
             {/* Form */}
@@ -210,9 +211,9 @@ const Contact = () => {
             </motion.div>
           </div>
         </div>
-      </section>
+      </ScrollSection>
 
-      <section className="pb-16 md:pb-20">
+      <ScrollSection className="pb-16 md:pb-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -232,7 +233,7 @@ const Contact = () => {
             <GalleryMarquee photos={contactPhotos} altPrefix="Dalphina Academy contact gallery" itemHeightClass="h-64 md:h-80" />
           </div>
         </div>
-      </section>
+      </ScrollSection>
     </Layout>
   );
 };

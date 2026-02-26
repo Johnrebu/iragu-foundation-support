@@ -5,14 +5,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Layout from "@/components/Layout";
 import GalleryMarquee from "@/components/GalleryMarquee";
+import ScrollSection from "@/components/ScrollSection";
+import AnimatedCounter from "@/components/AnimatedCounter";
 import logo from "@/assets/dalphina-logo.jpeg";
 import { homePhotos } from "@/data/galleryPhotos";
 
 const stats = [
-  { icon: Clock, value: "6 Days Tamil and English", label: "Program" },
-  { icon: Users, value: "100000+", label: "Students Trained" },
-  { icon: School, value: "50+", label: "Schools Covered" },
-  { icon: BookOpen, value: "4", label: "S's Technique" },
+  { icon: Clock, value: 6, suffix: "", label: "Days Program", note: "Tamil and English" },
+  { icon: Users, value: 100000, suffix: "+", label: "Students Trained" },
+  { icon: School, value: 50, suffix: "+", label: "Schools Covered" },
+  { icon: BookOpen, value: 4, suffix: "", label: "S's Technique" },
 ];
 
 const fadeUp = {
@@ -123,7 +125,7 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="bg-muted/60 py-16">
+      <ScrollSection className="bg-muted/60 py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
             {stats.map((stat, i) => (
@@ -138,17 +140,20 @@ const Index = () => {
                 <Card className="h-full border border-white/70 bg-white/90 shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
                   <CardContent className="p-6 text-center">
                     <stat.icon className="mx-auto mb-3 text-primary" size={30} />
-                    <p className="font-serif text-3xl font-extrabold text-foreground md:text-4xl">{stat.value}</p>
+                    <p className="font-serif text-3xl font-extrabold text-foreground md:text-4xl">
+                      <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                    </p>
                     <p className="mt-1 text-sm text-muted-foreground">{stat.label}</p>
+                    {stat.note && <p className="mt-0.5 text-xs text-muted-foreground">{stat.note}</p>}
                   </CardContent>
                 </Card>
               </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </ScrollSection>
 
-      <section className="py-16 md:py-20">
+      <ScrollSection className="py-16 md:py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -207,9 +212,9 @@ const Index = () => {
             </Card>
           </motion.div>
         </div>
-      </section>
+      </ScrollSection>
 
-      <section className="relative overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(215,88%,42%)_52%,hsl(197,84%,58%)_100%)] py-14 md:py-16">
+      <ScrollSection className="relative overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(215,88%,42%)_52%,hsl(197,84%,58%)_100%)] py-14 md:py-16">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(255,255,255,0.22),transparent_30%),radial-gradient(circle_at_78%_8%,rgba(255,255,255,0.2),transparent_28%)]" />
         <div className="container mx-auto px-4 text-center sm:px-6 lg:px-8">
           <motion.div
@@ -234,9 +239,9 @@ const Index = () => {
             </Link>
           </motion.div>
         </div>
-      </section>
+      </ScrollSection>
 
-      <section className="py-16 md:py-20">
+      <ScrollSection className="py-16 md:py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -254,7 +259,7 @@ const Index = () => {
 
           <GalleryMarquee photos={homePhotos} altPrefix="Dalphina Academy highlight" itemHeightClass="h-72 md:h-80" />
         </div>
-      </section>
+      </ScrollSection>
     </Layout>
   );
 };

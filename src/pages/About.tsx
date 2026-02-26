@@ -3,6 +3,7 @@ import { Target, Eye, PenTool, Ruler, MoveHorizontal, Shapes } from "lucide-reac
 import { Card, CardContent } from "@/components/ui/card";
 import Layout from "@/components/Layout";
 import GalleryMarquee from "@/components/GalleryMarquee";
+import ScrollSection from "@/components/ScrollSection";
 import { aboutPhotos } from "@/data/galleryPhotos";
 
 const fadeUp = {
@@ -62,7 +63,7 @@ const About = () => {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-16">
+      <ScrollSection className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid max-w-4xl gap-8 lg:grid-cols-2 mx-auto">
             <motion.div
@@ -107,10 +108,10 @@ const About = () => {
             </motion.div>
           </div>
         </div>
-      </section>
+      </ScrollSection>
 
       {/* Story */}
-      <section className="bg-muted/60 py-16">
+      <ScrollSection className="bg-muted/60 py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -132,10 +133,10 @@ const About = () => {
             </p>
           </motion.div>
         </div>
-      </section>
+      </ScrollSection>
 
       {/* 4S's Technique */}
-      <section className="py-16 md:py-20">
+      <ScrollSection className="py-16 md:py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -174,9 +175,9 @@ const About = () => {
             ))}
           </div>
         </div>
-      </section>
+      </ScrollSection>
 
-      <section className="bg-muted/50 py-16 md:py-20">
+      <ScrollSection className="bg-muted/50 py-16 md:py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -196,7 +197,7 @@ const About = () => {
             <GalleryMarquee photos={aboutPhotos} altPrefix="Dalphina Academy moment" itemHeightClass="h-64 md:h-80" />
           </div>
         </div>
-      </section>
+      </ScrollSection>
     </Layout>
   );
 };

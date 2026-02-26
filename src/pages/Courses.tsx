@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Layout from "@/components/Layout";
 import GalleryMarquee from "@/components/GalleryMarquee";
+import ScrollSection from "@/components/ScrollSection";
 import { coursePhotos } from "@/data/galleryPhotos";
 
 const fadeUp = {
@@ -50,7 +51,7 @@ const Courses = () => {
       </section>
 
       {/* Course Details */}
-      <section className="py-16">
+      <ScrollSection className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid max-w-5xl gap-8 lg:grid-cols-2 lg:gap-10 mx-auto">
             <motion.div
@@ -121,10 +122,10 @@ const Courses = () => {
             </motion.div>
           </div>
         </div>
-      </section>
+      </ScrollSection>
 
       {/* Program Structure */}
-      <section className="bg-muted/60 py-16">
+      <ScrollSection className="bg-muted/60 py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -165,9 +166,9 @@ const Courses = () => {
             ))}
           </div>
         </div>
-      </section>
+      </ScrollSection>
 
-      <section className="py-16">
+      <ScrollSection className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -214,10 +215,10 @@ const Courses = () => {
             </Card>
           </motion.div>
         </div>
-      </section>
+      </ScrollSection>
 
       {/* CTA */}
-      <section className="relative overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(215,88%,42%)_52%,hsl(197,84%,58%)_100%)] py-14 text-center text-white md:py-16">
+      <ScrollSection className="relative overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(215,88%,42%)_52%,hsl(197,84%,58%)_100%)] py-14 text-center text-white md:py-16">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(255,255,255,0.22),transparent_30%),radial-gradient(circle_at_78%_8%,rgba(255,255,255,0.2),transparent_28%)]" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-extrabold">Start Your Transformation</h2>
@@ -232,9 +233,9 @@ const Courses = () => {
             </Button>
           </Link>
         </div>
-      </section>
+      </ScrollSection>
 
-      <section className="py-16 md:py-20">
+      <ScrollSection className="py-16 md:py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -252,7 +253,7 @@ const Courses = () => {
 
           <GalleryMarquee photos={coursePhotos} altPrefix="Handwriting workshop photo" itemHeightClass="h-64 md:h-80" />
         </div>
-      </section>
+      </ScrollSection>
     </Layout>
   );
 };
