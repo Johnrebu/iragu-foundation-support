@@ -17,7 +17,7 @@ const Footer = () => {
               Improve your handwriting in just 6 days with our proven 4S's Technique.
               Put Pen to Papers - transform your writing today.
             </p>
-            <p className="mt-3 text-2xl text-white/95 font-signature md:text-3xl">Write bright. Write right.</p>
+            <p className="mt-3 text-2xl text-white/95 font-calligraphy md:text-3xl">Write bright. Write right.</p>
           </div>
 
           <div>

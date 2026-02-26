@@ -45,7 +45,7 @@ const Courses = () => {
             <p className="mt-4 text-lg text-primary-foreground/85 max-w-xl leading-relaxed">
               Our flagship English Cursive handwriting program designed to transform your writing in just 6 days.
             </p>
-            <p className="mt-3 text-2xl text-primary-foreground/95 font-signature md:text-3xl">A complete handwriting upgrade.</p>
+            <p className="mt-3 text-2xl text-primary-foreground/95 font-calligraphy md:text-3xl">A complete handwriting upgrade.</p>
           </motion.div>
         </div>
       </section>
@@ -225,7 +225,7 @@ const Courses = () => {
           <p className="mx-auto mt-3 max-w-xl text-white/85">
             Enroll in Impressive Font+ today and see visible improvement in just 6 days.
           </p>
-          <p className="mt-2 font-script text-xl text-white md:text-2xl">Practice. Precision. Progress.</p>
+          <p className="mt-2 font-calligraphy-alt text-xl text-white md:text-2xl">Practice. Precision. Progress.</p>
           <Link to="/contact">
             <Button size="lg" className="mt-6 h-11 w-full rounded-full bg-white px-10 text-primary hover:bg-white/90 sm:w-auto">
               Enquire Now

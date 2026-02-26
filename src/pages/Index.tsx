@@ -63,7 +63,7 @@ const Index = () => {
               Master beautiful handwriting with our scientifically designed Impressive Font+ program,
               powered by the 4S's Technique - Slant, Size, Space and Shape.
             </motion.p>
-            <p className="mt-3 text-2xl text-primary-foreground/95 font-signature md:text-3xl">Where beautiful writing begins.</p>
+            <p className="mt-3 text-2xl text-primary-foreground/95 font-calligraphy md:text-3xl">Where beautiful writing begins.</p>
 
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -167,7 +167,7 @@ const Index = () => {
             <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
               Transform your handwriting with our structured and proven methodology.
             </p>
-            <p className="mt-2 font-script text-xl text-primary md:text-2xl">Simple method. Big transformation.</p>
+            <p className="mt-2 font-calligraphy-alt text-xl text-primary md:text-2xl">Simple method. Big transformation.</p>
           </motion.div>
 
           <motion.div
@@ -231,7 +231,7 @@ const Index = () => {
             <p className="mx-auto mt-3 max-w-xl text-white/85">
               Join thousands of students who have already improved their handwriting with Dalphina Academy.
             </p>
-            <p className="mt-2 font-script text-xl text-white md:text-2xl">Give your child a confident pen.</p>
+            <p className="mt-2 font-calligraphy text-xl text-white md:text-2xl">Give your child a confident pen.</p>
             <Link to="/contact">
               <Button size="lg" className="mt-6 h-11 rounded-full bg-white px-10 text-primary shadow-lg hover:bg-white/90">
                 Get Started Today

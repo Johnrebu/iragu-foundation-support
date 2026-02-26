@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Baloo+2:wght@400;500;600;700&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -118,5 +118,13 @@
 
   .font-kids {
     font-family: "Baloo 2", "Nunito", sans-serif;
+  }
+
+  .font-calligraphy {
+    font-family: "Allura", "Great Vibes", cursive;
+  }
+
+  .font-calligraphy-alt {
+    font-family: "Alex Brush", "Great Vibes", cursive;
   }
 }

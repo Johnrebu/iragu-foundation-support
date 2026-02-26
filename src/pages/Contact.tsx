@@ -68,7 +68,7 @@ const Contact = () => {
             <p className="mt-4 text-lg text-primary-foreground/85 max-w-xl leading-relaxed">
               Have questions about our programs? We'd love to hear from you.
             </p>
-            <p className="mt-3 text-2xl text-primary-foreground/95 font-signature md:text-3xl">Let your child write beautifully.</p>
+            <p className="mt-3 text-2xl text-primary-foreground/95 font-calligraphy-alt md:text-3xl">Let your child write beautifully.</p>
           </motion.div>
         </div>
       </section>
@@ -88,7 +88,7 @@ const Contact = () => {
               <Card className="border border-white/70 bg-white/85 shadow-xl backdrop-blur-sm">
                 <CardContent className="p-6 md:p-8">
                   <h2 className="mb-2 text-2xl font-extrabold text-foreground">Send us a Message</h2>
-                  <p className="mb-6 font-script text-xl text-primary md:text-2xl">We reply quickly on WhatsApp.</p>
+                  <p className="mb-6 font-calligraphy text-xl text-primary md:text-2xl">We reply quickly on WhatsApp.</p>
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
                       <Label htmlFor="name" className="font-kids">Full Name</Label>

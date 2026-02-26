@@ -57,7 +57,7 @@ const About = () => {
               Dalphina Academy was founded in 2022 in Devakottai, Sivagangai, with a mission to 
               transform handwriting through science-backed techniques.
             </p>
-            <p className="mt-3 text-2xl text-primary-foreground/95 font-signature md:text-3xl">Every child can write with confidence.</p>
+            <p className="mt-3 text-2xl text-primary-foreground/95 font-calligraphy-alt md:text-3xl">Every child can write with confidence.</p>
           </motion.div>
         </div>
       </section>
@@ -122,7 +122,7 @@ const About = () => {
             className="max-w-3xl mx-auto text-center"
           >
             <h2 className="mb-3 text-3xl font-extrabold text-foreground md:text-4xl">Our Story</h2>
-            <p className="mb-6 font-script text-xl text-primary md:text-2xl">Built for clarity, speed, and style.</p>
+            <p className="mb-6 font-calligraphy text-xl text-primary md:text-2xl">Built for clarity, speed, and style.</p>
             <p className="text-muted-foreground leading-relaxed text-lg">
               Founded in 2022 and based in the heritage town of Devakottai, Sivagangai district, 
               Dalphina Academy was born from a simple observation: handwriting is a skill that can be 
