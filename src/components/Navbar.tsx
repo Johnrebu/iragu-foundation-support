@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/dalphina-logo.jpeg";
+import { useTheme } from "@/hooks/use-theme";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -14,9 +15,10 @@ const navLinks = [
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-white/60 bg-background/70 backdrop-blur-xl">
+    <nav className="sticky top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
       <div className="container mx-auto flex h-18 items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
         <Link to="/" className="group flex items-center gap-3">
           <img
@@ -30,7 +32,7 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop */}
-        <div className="hidden items-center gap-2 rounded-full border border-white/70 bg-white/85 p-1 shadow-sm backdrop-blur-sm lg:flex">
+        <div className="hidden items-center gap-2 rounded-full border border-border/70 bg-card/80 p-1 shadow-sm backdrop-blur-sm lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.to}
@@ -49,21 +51,37 @@ const Navbar = () => {
               Enquire Now
             </Button>
           </Link>
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="ml-1 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-background text-foreground transition-colors hover:bg-muted"
+          >
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
         </div>
 
         {/* Mobile toggle */}
-        <button
-          className="rounded-full border border-white/70 bg-white/90 p-2 text-foreground lg:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="rounded-full border border-border/70 bg-card/90 p-2 text-foreground"
+          >
+            {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+          <button
+            className="rounded-full border border-border/70 bg-card/90 p-2 text-foreground"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-white/60 bg-background/95 px-4 pb-4 sm:px-6 lg:hidden">
+        <div className="border-t border-border/60 bg-background/95 px-4 pb-4 sm:px-6 lg:hidden">
           {navLinks.map((link) => (
             <Link
               key={link.to}

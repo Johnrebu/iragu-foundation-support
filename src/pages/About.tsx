@@ -73,7 +73,7 @@ const About = () => {
               variants={fadeUp}
               custom={0}
             >
-              <Card className="h-full border border-white/70 bg-white/90 shadow-xl">
+              <Card className="h-full border border-border/70 bg-card/90 shadow-xl">
                 <CardContent className="p-6 md:p-8">
                   <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
                     <Target className="text-primary" size={28} />
@@ -93,7 +93,7 @@ const About = () => {
               variants={fadeUp}
               custom={1}
             >
-              <Card className="h-full border border-white/70 bg-white/90 shadow-xl">
+              <Card className="h-full border border-border/70 bg-card/90 shadow-xl">
                 <CardContent className="p-6 md:p-8">
                   <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-secondary/20">
                     <Eye className="text-primary" size={28} />
@@ -162,7 +162,7 @@ const About = () => {
                 viewport={{ once: true }}
                 variants={fadeUp}
               >
-                <Card className="h-full border border-white/70 bg-white/90 text-center shadow-md transition-shadow hover:shadow-xl group">
+                <Card className="h-full border border-border/70 bg-card/90 text-center shadow-md transition-shadow hover:shadow-xl group">
                   <CardContent className="p-6 pt-8">
                     <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                       <item.icon className="text-primary" size={28} />

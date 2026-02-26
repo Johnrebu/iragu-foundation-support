@@ -137,7 +137,7 @@ const Index = () => {
                 viewport={{ once: true }}
                 variants={fadeUp}
               >
-                <Card className="h-full border border-white/70 bg-white/90 shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <Card className="h-full border border-border/70 bg-card/90 shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
                   <CardContent className="p-6 text-center">
                     <stat.icon className="mx-auto mb-3 text-primary" size={30} />
                     <p className="font-serif text-3xl font-extrabold text-foreground md:text-4xl">
@@ -177,7 +177,7 @@ const Index = () => {
             variants={fadeUp}
             custom={1}
           >
-            <Card className="mx-auto max-w-5xl overflow-hidden border border-white/70 bg-white/90 shadow-xl">
+            <Card className="mx-auto max-w-5xl overflow-hidden border border-border/70 bg-card/90 shadow-xl">
               <div className="grid lg:grid-cols-2">
                 <div className="bg-[linear-gradient(150deg,hsl(var(--primary)),hsl(197,84%,58%))] p-8 text-primary-foreground md:p-10">
                   <h3 className="mb-2 font-serif text-3xl font-extrabold">Impressive Font+</h3>

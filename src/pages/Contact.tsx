@@ -85,7 +85,7 @@ const Contact = () => {
               variants={fadeUp}
               custom={0}
             >
-              <Card className="border border-white/70 bg-white/85 shadow-xl backdrop-blur-sm">
+              <Card className="border border-border/70 bg-card/90 shadow-xl backdrop-blur-sm">
                 <CardContent className="p-6 md:p-8">
                   <h2 className="mb-2 text-2xl font-extrabold text-foreground">Send us a Message</h2>
                   <p className="mb-6 font-calligraphy text-xl text-primary md:text-2xl">We reply quickly on WhatsApp.</p>
@@ -98,7 +98,7 @@ const Contact = () => {
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         placeholder="Your name"
                         required
-                        className="mt-1 border-border/70 bg-white/95"
+                        className="mt-1 border-border/70 bg-background"
                       />
                     </div>
                     <div>
@@ -110,7 +110,7 @@ const Contact = () => {
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
                         placeholder="your@email.com"
                         required
-                        className="mt-1 border-border/70 bg-white/95"
+                        className="mt-1 border-border/70 bg-background"
                       />
                     </div>
                     <div>
@@ -121,7 +121,7 @@ const Contact = () => {
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         placeholder="+91 XXXXXXXXXX"
-                        className="mt-1 border-border/70 bg-white/95"
+                        className="mt-1 border-border/70 bg-background"
                       />
                     </div>
                     <div>
@@ -133,7 +133,7 @@ const Contact = () => {
                         placeholder="Tell us about your requirements..."
                         rows={4}
                         required
-                        className="mt-1 border-border/70 bg-white/95"
+                        className="mt-1 border-border/70 bg-background"
                       />
                     </div>
                     <Button type="submit" className="h-11 w-full rounded-xl bg-primary text-primary-foreground shadow-md transition-transform hover:scale-[1.01] hover:bg-primary/90">
@@ -195,7 +195,7 @@ const Contact = () => {
               </div>
 
               {/* Google Map */}
-              <Card className="overflow-hidden border border-white/70 bg-white/85 shadow-xl backdrop-blur-sm">
+              <Card className="overflow-hidden border border-border/70 bg-card/90 shadow-xl backdrop-blur-sm">
                 <iframe
                   title="Dalphina Academy Location"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3934.8!2d78.8833!3d9.9478!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwNTYnNTIuMSJOIDc4wrA1Myc0Mi4xIkU!5e0!3m2!1sen!2sin!4v1700000000000"

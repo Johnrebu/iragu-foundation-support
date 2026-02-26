@@ -71,14 +71,14 @@ const Courses = () => {
                   "Personalized handwriting assessment & tracking",
                   "Practice materials and improvement worksheets",
                 ].map((item) => (
-                  <div key={item} className="flex items-start gap-3 rounded-xl border border-white/70 bg-white/85 p-3">
+                  <div key={item} className="flex items-start gap-3 rounded-xl border border-border/70 bg-card/90 p-3">
                     <CheckCircle className="text-accent mt-0.5 shrink-0" size={20} />
                     <span className="text-foreground">{item}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-8 flex items-start gap-3 rounded-xl border border-white/70 bg-white/90 p-4 shadow-sm">
+              <div className="mt-8 flex items-start gap-3 rounded-xl border border-border/70 bg-card/90 p-4 shadow-sm">
                 <Settings className="text-primary mt-0.5 shrink-0" size={20} />
                 <p className="text-sm text-muted-foreground">
                   <strong className="text-foreground">Customizable:</strong> You can customize the program as per your school's or student's specific requirements.
@@ -94,7 +94,7 @@ const Courses = () => {
               custom={1}
             >
               <h2 className="mb-6 text-3xl font-extrabold text-foreground">The Tri-Strokes Method</h2>
-              <Card className="overflow-hidden border border-white/70 bg-white/90 shadow-lg">
+              <Card className="overflow-hidden border border-border/70 bg-card/90 shadow-lg">
                 <div className="bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(197,84%,58%)_100%)] p-6 text-primary-foreground">
                   <h3 className="mb-2 text-xl font-extrabold">How It Works</h3>
                   <p className="text-primary-foreground/80 text-sm">Every letter is broken down into three fundamental stroke types</p>
@@ -156,7 +156,7 @@ const Courses = () => {
                   </div>
                   {i < programSteps.length - 1 && <div className="w-0.5 flex-1 bg-primary/20 mt-1" />}
                 </div>
-                <Card className="mb-0 flex-1 border border-white/70 bg-white/90 shadow-sm">
+                <Card className="mb-0 flex-1 border border-border/70 bg-card/90 shadow-sm">
                   <CardContent className="p-4">
                     <h3 className="font-bold text-foreground">{step.title}</h3>
                     <p className="text-sm text-muted-foreground mt-1">{step.description}</p>
@@ -178,7 +178,7 @@ const Courses = () => {
             custom={0}
             className="max-w-5xl mx-auto"
           >
-            <Card className="overflow-hidden border border-white/70 bg-white/90 shadow-lg">
+            <Card className="overflow-hidden border border-border/70 bg-card/90 shadow-lg">
               <div className="bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(197,84%,58%)_100%)] p-6 text-primary-foreground md:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
