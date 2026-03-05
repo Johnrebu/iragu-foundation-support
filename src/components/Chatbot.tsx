@@ -181,9 +181,9 @@ const Chatbot = () => {
                     <span className="text-sm font-bold text-primary">DA</span>
                   </div>
                   <div className="bg-muted rounded-lg rounded-bl-none px-4 py-3 flex gap-1">
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "0ms" }}></div>
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "100ms" }}></div>
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "200ms" }}></div>
+                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce delay-100"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce delay-200"></div>
                   </div>
                 </div>
               )}
