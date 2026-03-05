@@ -2,7 +2,6 @@ import { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, Loader } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 
 interface Message {
@@ -25,20 +24,12 @@ const Chatbot = () => {
   ]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const chatWindowRef = useRef<HTMLDivElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to latest message
   useEffect(() => {
-    if (chatWindowRef.current) {
-      setTimeout(() => {
-        // Find the ScrollArea viewport and scroll it
-        const scrollViewport = chatWindowRef.current?.querySelector(
-          '[data-radix-scroll-area-viewport]'
-        ) as HTMLElement;
-        if (scrollViewport) {
-          scrollViewport.scrollTop = scrollViewport.scrollHeight;
-        }
-      }, 0);
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages]);
 
@@ -126,7 +117,7 @@ const Chatbot = () => {
 
       {/* Chat Window */}
       {isOpen && (
-        <div ref={chatWindowRef} className="fixed bottom-24 right-6 z-40 w-96 max-w-[calc(100vw-2rem)] rounded-2xl bg-white shadow-2xl flex flex-col max-h-[600px] border border-border/50">
+        <div className="fixed bottom-24 right-6 z-40 w-96 max-w-[calc(100vw-2rem)] rounded-2xl bg-white shadow-2xl flex flex-col max-h-[600px] border border-border/50">
           {/* Header */}
           <div className="bg-gradient-to-r from-primary via-blue-500 to-cyan-500 text-white p-4 rounded-t-2xl flex items-center justify-between">
             <div>
@@ -136,55 +127,57 @@ const Chatbot = () => {
           </div>
 
           {/* Messages */}
-          <ScrollArea className="flex-1 p-4">
-            <div className="space-y-3">
-              {messages.map((message) => (
-                <div
-                  key={message.id}
-                  className={cn(
-                    "flex gap-3 animate-in fade-in-0 slide-in-from-bottom-2",
-                    message.role === "user" ? "justify-end" : "justify-start"
-                  )}
-                >
-                  {message.role === "assistant" && (
-                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
-                      <span className="text-sm font-bold text-primary">DA</span>
-                    </div>
-                  )}
-
-                  <div
-                    className={cn(
-                      "max-w-xs rounded-lg px-4 py-2 text-sm",
-                      message.role === "user"
-                        ? "bg-primary text-white rounded-br-none"
-                        : "bg-muted text-foreground rounded-bl-none"
-                    )}
-                  >
-                    <p className="whitespace-pre-wrap">{message.content}</p>
-                  </div>
-
-                  {message.role === "user" && (
-                    <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center flex-shrink-0 mt-1">
-                      <span className="text-sm font-bold text-gray-700">You</span>
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              {isLoading && (
-                <div className="flex gap-3 justify-start">
-                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+          <div 
+            className="flex-1 overflow-y-auto p-4 space-y-3"
+            style={{ scrollBehavior: 'smooth' }}
+          >
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={cn(
+                  "flex gap-3 animate-in fade-in-0 slide-in-from-bottom-2",
+                  message.role === "user" ? "justify-end" : "justify-start"
+                )}
+              >
+                {message.role === "assistant" && (
+                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
                     <span className="text-sm font-bold text-primary">DA</span>
                   </div>
-                  <div className="bg-muted rounded-lg rounded-bl-none px-4 py-3 flex gap-1">
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce delay-100"></div>
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce delay-200"></div>
-                  </div>
+                )}
+
+                <div
+                  className={cn(
+                    "max-w-xs rounded-lg px-4 py-2 text-sm",
+                    message.role === "user"
+                      ? "bg-primary text-white rounded-br-none"
+                      : "bg-muted text-foreground rounded-bl-none"
+                  )}
+                >
+                  <p className="whitespace-pre-wrap">{message.content}</p>
                 </div>
-              )}
-            </div>
-          </ScrollArea>
+
+                {message.role === "user" && (
+                  <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center flex-shrink-0 mt-1">
+                    <span className="text-sm font-bold text-gray-700">You</span>
+                  </div>
+                )}
+              </div>
+            ))}
+
+            {isLoading && (
+              <div className="flex gap-3 justify-start">
+                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <span className="text-sm font-bold text-primary">DA</span>
+                </div>
+                <div className="bg-muted rounded-lg rounded-bl-none px-4 py-3 flex gap-1">
+                  <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
+                  <div className="w-2 h-2 bg-primary rounded-full animate-bounce delay-100"></div>
+                  <div className="w-2 h-2 bg-primary rounded-full animate-bounce delay-200"></div>
+                </div>
+              </div>
+            )}
+            <div ref={messagesEndRef} />
+          </div>
 
           {/* Input */}
           <form
