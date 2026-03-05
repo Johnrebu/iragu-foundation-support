@@ -25,23 +25,20 @@ const Chatbot = () => {
   ]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const chatWindowRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to latest message
   useEffect(() => {
-    if (messagesContainerRef.current) {
-      // Use requestAnimationFrame for smoother scrolling
-      requestAnimationFrame(() => {
-        if (messagesContainerRef.current) {
-          const scrollParent = messagesContainerRef.current.closest('[data-radix-scroll-area-viewport]');
-          if (scrollParent) {
-            scrollParent.scrollTop = scrollParent.scrollHeight;
-          } else {
-            // Fallback: scroll the container itself
-            messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
-          }
+    if (chatWindowRef.current) {
+      setTimeout(() => {
+        // Find the ScrollArea viewport and scroll it
+        const scrollViewport = chatWindowRef.current?.querySelector(
+          '[data-radix-scroll-area-viewport]'
+        ) as HTMLElement;
+        if (scrollViewport) {
+          scrollViewport.scrollTop = scrollViewport.scrollHeight;
         }
-      });
+      }, 0);
     }
   }, [messages]);
 
@@ -129,7 +126,7 @@ const Chatbot = () => {
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-40 w-96 max-w-[calc(100vw-2rem)] rounded-2xl bg-white shadow-2xl flex flex-col max-h-[600px] border border-border/50">
+        <div ref={chatWindowRef} className="fixed bottom-24 right-6 z-40 w-96 max-w-[calc(100vw-2rem)] rounded-2xl bg-white shadow-2xl flex flex-col max-h-[600px] border border-border/50">
           {/* Header */}
           <div className="bg-gradient-to-r from-primary via-blue-500 to-cyan-500 text-white p-4 rounded-t-2xl flex items-center justify-between">
             <div>
@@ -140,7 +137,7 @@ const Chatbot = () => {
 
           {/* Messages */}
           <ScrollArea className="flex-1 p-4">
-            <div ref={messagesContainerRef} className="space-y-3">
+            <div className="space-y-3">
               {messages.map((message) => (
                 <div
                   key={message.id}
