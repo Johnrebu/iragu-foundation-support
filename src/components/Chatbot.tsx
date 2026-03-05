@@ -25,21 +25,24 @@ const Chatbot = () => {
   ]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to latest message
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (scrollAreaRef.current) {
-        const scrollElement = scrollAreaRef.current.querySelector(
-          "[data-radix-scroll-area-viewport]"
-        );
-        if (scrollElement) {
-          scrollElement.scrollTop = scrollElement.scrollHeight;
+    if (messagesContainerRef.current) {
+      // Use requestAnimationFrame for smoother scrolling
+      requestAnimationFrame(() => {
+        if (messagesContainerRef.current) {
+          const scrollParent = messagesContainerRef.current.closest('[data-radix-scroll-area-viewport]');
+          if (scrollParent) {
+            scrollParent.scrollTop = scrollParent.scrollHeight;
+          } else {
+            // Fallback: scroll the container itself
+            messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
+          }
         }
-      }
-    }, 100);
-    return () => clearTimeout(timer);
+      });
+    }
   }, [messages]);
 
   const handleSendMessage = async (e: React.FormEvent) => {
@@ -136,8 +139,8 @@ const Chatbot = () => {
           </div>
 
           {/* Messages */}
-          <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
-            <div className="space-y-3">
+          <ScrollArea className="flex-1 p-4">
+            <div ref={messagesContainerRef} className="space-y-3">
               {messages.map((message) => (
                 <div
                   key={message.id}
