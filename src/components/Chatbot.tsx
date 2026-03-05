@@ -61,7 +61,7 @@ const Chatbot = () => {
 
     try {
       // Call the API endpoint
-      const response = await fetch("/.netlify/functions/chatbot", {
+      const response = await fetch("/api/chatbot", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
