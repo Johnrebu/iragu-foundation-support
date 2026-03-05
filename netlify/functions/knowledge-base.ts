@@ -77,40 +77,40 @@ export function findBestMatch(userQuery: string): string {
   let bestMatch = null;
   let bestScore = 0;
 
+  if (query.length === 0) {
+    return "Hello! How can I help you today? You can ask me about our courses, pricing, or anything else about Dalphina Academy.";
+  }
+
   // Search through FAQs
   for (const faq of knowledgeBase.faqs) {
+    let currentScore = 0;
+    const queryWords = new Set(query.split(" "));
+
     // Check keywords
     for (const keyword of faq.keywords) {
       const keywordLower = keyword.toLowerCase();
       if (query.includes(keywordLower)) {
-        const score = keywordLower.length; // Longer matches are better
-        if (score > bestScore) {
-          bestScore = score;
-          bestMatch = faq.answer;
-        }
+        // Higher score for exact keyword match
+        currentScore += keywordLower.length * 2;
       }
     }
 
-    // Check question similarity (basic word overlap)
-    const queryWords = query.split(" ");
+    // Check question similarity (word overlap)
     const questionWords = faq.question.toLowerCase().split(" ");
-    let matchCount = 0;
     for (const word of queryWords) {
-      if (questionWords.some((qw) => qw.includes(word) || word.includes(qw))) {
-        matchCount++;
+      if (questionWords.includes(word)) {
+        currentScore++;
       }
     }
-    if (matchCount > 0) {
-      const score = matchCount * 2;
-      if (score > bestScore) {
-        bestScore = score;
-        bestMatch = faq.answer;
-      }
+    
+    if (currentScore > bestScore) {
+      bestScore = currentScore;
+      bestMatch = faq.answer;
     }
   }
 
   // If no good match found, return general response
-  if (!bestMatch || bestScore < 1) {
+  if (!bestMatch || bestScore < 4) {
     return getDefaultResponse(query);
   }
 
@@ -120,27 +120,32 @@ export function findBestMatch(userQuery: string): string {
 function getDefaultResponse(query: string): string {
   const lowerQuery = query.toLowerCase();
 
-  // Check what domain the question is about
-  if (
-    lowerQuery.includes("who") ||
-    lowerQuery.includes("about") ||
-    lowerQuery.includes("history")
-  ) {
-    return `Dalphina Academy was founded in 2022 with a mission to make beautiful handwriting accessible to every student. We've trained over 100,000 students across 50+ schools. Our vision is to be the leading handwriting improvement academy in India. Contact us at +91 9600800691 for more details!`;
-  }
-
+  // General contact and location inquiries
   if (
     lowerQuery.includes("contact") ||
     lowerQuery.includes("reach") ||
-    lowerQuery.includes("phone")
+    lowerQuery.includes("phone") ||
+    lowerQuery.includes("location") ||
+    lowerQuery.includes("address")
   ) {
-    return `You can reach us through:\n📱 WhatsApp: +91 9600800691\n📧 Email: dalphinaacademy@gmail.com\n📍 Location: 54, Kamachi Amman Near, 1st Annasalai, Devakottai, Sivagangai-630 302`;
+    return `You can reach us through:\n📱 WhatsApp: ${knowledgeBase.contact.whatsapp}\n📧 Email: ${knowledgeBase.contact.email}\n📍 Location: ${knowledgeBase.academy.location}`;
   }
 
-  if (lowerQuery.includes("location") || lowerQuery.includes("address")) {
-    return `We're located at: 54, Kamachi Amman Near, 1st Annasalai, Devakottai, Sivagangai-630 302. Contact us via WhatsApp (+91 9600800691) for directions and more details!`;
+  // General inquiries about the academy
+  if (
+    lowerQuery.includes("who") ||
+    lowerQuery.includes("about") ||
+    lowerQuery.includes("history") ||
+    lowerQuery.includes("academy")
+  ) {
+    return `${knowledgeBase.academy.name} was founded in ${knowledgeBase.academy.founded} with a mission to make beautiful handwriting accessible to every student. We've trained over ${knowledgeBase.academy.students} students across ${knowledgeBase.academy.schools}+ schools. Our vision is to be the leading handwriting improvement academy in India.`;
+  }
+
+  // Greeting
+  if (lowerQuery.includes("hello") || lowerQuery.includes("hi")) {
+    return "Hello! How can I help you today? You can ask me about our courses, pricing, or anything else about Dalphina Academy.";
   }
 
   // Default fallback
-  return `Great question! For more specific information, please contact us via:\n📱 WhatsApp: +91 9600800691\n📧 Email: dalphinaacademy@gmail.com\n\nOr visit our Contact page. We're here to help!`;
+  return `That's a great question! For the most accurate information, please contact us directly through:\n📱 WhatsApp: ${knowledgeBase.contact.whatsapp}\n📧 Email: ${knowledgeBase.contact.email}\nWe're always happy to help!`;
 }
