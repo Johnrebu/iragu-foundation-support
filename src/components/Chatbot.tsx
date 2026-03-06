@@ -11,6 +11,8 @@ interface Message {
   timestamp: Date;
 }
 
+const CHATBOT_ENDPOINTS = ["/api/chatbot", "/.netlify/functions/chatbot"];
+
 const Chatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -51,22 +53,36 @@ const Chatbot = () => {
     setIsLoading(true);
 
     try {
-      // Call the API endpoint
-      const response = await fetch("/api/chatbot", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          userMessage: inputValue,
-          messages: messages
-            .filter((m) => m.id !== "welcome")
-            .map((m) => ({ role: m.role, content: m.content })),
-        }),
+      const requestBody = JSON.stringify({
+        userMessage: inputValue,
+        messages: messages
+          .filter((m) => m.id !== "welcome")
+          .map((m) => ({ role: m.role, content: m.content })),
       });
 
-      if (!response.ok) {
-        throw new Error("Failed to get response from chatbot");
+      let response: Response | null = null;
+      for (const endpoint of CHATBOT_ENDPOINTS) {
+        const attempt = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: requestBody,
+        });
+
+        if (attempt.ok) {
+          response = attempt;
+          break;
+        }
+
+        // Stop retrying for non-routing errors from backend.
+        if (attempt.status !== 404) {
+          throw new Error(`Chatbot request failed (${attempt.status})`);
+        }
+      }
+
+      if (!response) {
+        throw new Error("Failed to reach chatbot endpoint");
       }
 
       const data = await response.json();
