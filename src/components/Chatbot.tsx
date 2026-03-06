@@ -59,6 +59,9 @@ const Chatbot = () => {
         },
         body: JSON.stringify({
           userMessage: inputValue,
+          messages: messages
+            .filter((m) => m.id !== "welcome")
+            .map((m) => ({ role: m.role, content: m.content })),
         }),
       });
 

@@ -100,7 +100,7 @@ export default async function handler(
   }
 
   try {
-    const { messages, userMessage } = req.body as RequestBody;
+    const { messages = [], userMessage } = req.body as RequestBody;
 
     if (!userMessage || typeof userMessage !== "string") {
       return res.status(400).json({ error: "Invalid request body" });
@@ -108,7 +108,7 @@ export default async function handler(
 
     // Prepare conversation history for OpenAI
     const conversationHistory: MessageContent[] = [
-      ...messages,
+      ...(Array.isArray(messages) ? messages : []),
       {
         role: "user",
         content: userMessage,
