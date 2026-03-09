@@ -7,6 +7,7 @@ import Layout from "@/components/Layout";
 import GalleryMarquee from "@/components/GalleryMarquee";
 import ScrollSection from "@/components/ScrollSection";
 import AnimatedCounter from "@/components/AnimatedCounter";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import logo from "@/assets/dalphina-logo.jpeg";
 import { homePhotos } from "@/data/galleryPhotos";
 
@@ -15,6 +16,39 @@ const stats = [
   { icon: Users, value: 100000, suffix: "+", label: "Students Trained" },
   { icon: School, value: 50, suffix: "+", label: "Schools Covered" },
   { icon: BookOpen, value: 4, suffix: "", label: "S's Technique" },
+];
+
+const faqItems = [
+  {
+    question: "What is Dalphina Academy's Impressive Font+ program?",
+    answer:
+      "Impressive Font+ is Dalphina Academy's signature English cursive handwriting program designed to improve handwriting through structured daily practice.",
+  },
+  {
+    question: "How long does the handwriting course take?",
+    answer:
+      "The core training is designed as a 6-day structured program with step-by-step progression from strokes to words and sentences.",
+  },
+  {
+    question: "What is the 4S's Technique used in your classes?",
+    answer:
+      "Our 4S's Technique focuses on Slant, Size, Space, and Shape to build neat, readable, and consistent handwriting.",
+  },
+  {
+    question: "What is the Tri-strokes method?",
+    answer:
+      "The Tri-strokes method breaks letter formation into entry strokes, body strokes, and exit strokes for smoother and more consistent writing flow.",
+  },
+  {
+    question: "Is teacher training included with enrollment?",
+    answer:
+      "Yes. Free teacher training is included with the Impressive Font+ program as mentioned in our course details.",
+  },
+  {
+    question: "How can I contact Dalphina Academy for enrollment?",
+    answer:
+      "You can contact us at +91 9600800691, email dalphinaacademy@gmail.com, or submit an enquiry from the Contact page.",
+  },
 ];
 
 const fadeUp = {
@@ -258,6 +292,46 @@ const Index = () => {
           </motion.div>
 
           <GalleryMarquee photos={homePhotos} altPrefix="Dalphina Academy highlight" itemHeightClass="h-72 md:h-80" />
+        </div>
+      </ScrollSection>
+
+      <ScrollSection className="bg-muted/50 py-16 md:py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="mx-auto mb-10 max-w-3xl text-center"
+          >
+            <h2 className="text-3xl font-extrabold text-foreground md:text-4xl">Frequently Asked Questions</h2>
+            <p className="mt-3 text-muted-foreground">
+              Quick answers about our handwriting programs, methods, and enrollment.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={1}
+            className="mx-auto max-w-4xl rounded-2xl border border-border/70 bg-card/90 p-4 shadow-sm md:p-6"
+          >
+            <Accordion type="single" collapsible className="w-full">
+              {faqItems.map((faq, index) => (
+                <AccordionItem key={faq.question} value={`item-${index}`}>
+                  <AccordionTrigger className="text-left text-base font-semibold text-foreground hover:no-underline">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </motion.div>
         </div>
       </ScrollSection>
     </Layout>
