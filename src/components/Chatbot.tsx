@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+﻿import { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, Loader } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +13,55 @@ interface Message {
 
 const CHATBOT_ENDPOINTS = ["/api/chatbot", "/.netlify/functions/chatbot"];
 
+const LOCAL_FAQS: Array<{ keywords: string[]; answer: string }> = [
+  {
+    keywords: ["course", "program", "impressive font"],
+    answer:
+      "Impressive Font+ is our signature 6-day handwriting improvement program with structured practice and progress tracking.",
+  },
+  {
+    keywords: ["duration", "how long", "days"],
+    answer: "The core training is 6 days with daily structured sessions.",
+  },
+  {
+    keywords: ["4s", "slant", "size", "space", "shape"],
+    answer:
+      "Our 4S's Technique focuses on Slant, Size, Space, and Shape to improve handwriting clarity and consistency.",
+  },
+  {
+    keywords: ["tri", "strokes", "tri-strokes", "method"],
+    answer:
+      "Tri-strokes teaches letters through entry strokes, body strokes, and exit strokes for smoother cursive writing.",
+  },
+  {
+    keywords: ["price", "cost", "fee", "pricing"],
+    answer:
+      "For updated pricing, please contact us on WhatsApp at +91 9600800691. We share the best package based on your requirement.",
+  },
+  {
+    keywords: ["contact", "phone", "email", "address", "whatsapp"],
+    answer:
+      "You can reach Dalphina Academy on WhatsApp +91 9600800691 or email dalphinaacademy@gmail.com.",
+  },
+  {
+    keywords: ["enroll", "join", "register", "admission"],
+    answer:
+      "To enroll, message us on WhatsApp at +91 9600800691. That is the fastest way to get started.",
+  },
+];
+
+const getLocalChatReply = (userText: string) => {
+  const query = userText.toLowerCase().trim();
+  if (!query) {
+    return "Ask me about our courses, duration, methodology, pricing, or enrollment.";
+  }
+
+  const match = LOCAL_FAQS.find((faq) => faq.keywords.some((k) => query.includes(k)));
+  if (match) return match.answer;
+
+  return "I can help with our 6-day course, 4S's Technique, Tri-strokes method, and enrollment. Ask me your question.";
+};
+
 const Chatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -20,7 +69,7 @@ const Chatbot = () => {
       id: "welcome",
       role: "assistant",
       content:
-        "👋 Welcome to Dalphina Academy! I'm here to answer your questions about our handwriting improvement programs, courses, and more. How can I help you today?",
+        "Welcome to Dalphina Academy! I'm here to answer your questions about our handwriting improvement programs, courses, and more. How can I help you today?",
       timestamp: new Date(),
     },
   ]);
@@ -61,31 +110,54 @@ const Chatbot = () => {
       });
 
       let response: Response | null = null;
+      let lastError: string | null = null;
       for (const endpoint of CHATBOT_ENDPOINTS) {
-        const attempt = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: requestBody,
-        });
+        try {
+          const attempt = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: requestBody,
+          });
 
-        if (attempt.ok) {
-          response = attempt;
-          break;
-        }
+          if (attempt.ok) {
+            response = attempt;
+            break;
+          }
 
-        // Stop retrying for non-routing errors from backend.
-        if (attempt.status !== 404) {
-          throw new Error(`Chatbot request failed (${attempt.status})`);
+          lastError = `${endpoint} returned ${attempt.status}`;
+          // Keep trying fallback endpoints for routing and backend failures.
+          continue;
+        } catch (networkError) {
+          lastError = `${endpoint} network error`;
+          console.error("Chatbot endpoint network error:", networkError);
         }
       }
 
       if (!response) {
-        throw new Error("Failed to reach chatbot endpoint");
+        // Backend unavailable: respond from local knowledge base.
+        const localMessage: Message = {
+          id: (Date.now() + 1).toString(),
+          role: "assistant",
+          content: getLocalChatReply(inputValue),
+          timestamp: new Date(),
+        };
+        setMessages((prev) => [...prev, localMessage]);
+        return;
       }
 
       const data = await response.json();
+      if (!data?.message || typeof data.message !== "string") {
+        const localMessage: Message = {
+          id: (Date.now() + 1).toString(),
+          role: "assistant",
+          content: getLocalChatReply(inputValue),
+          timestamp: new Date(),
+        };
+        setMessages((prev) => [...prev, localMessage]);
+        return;
+      }
 
       // Add assistant message
       const assistantMessage: Message = {
@@ -98,17 +170,15 @@ const Chatbot = () => {
       setMessages((prev) => [...prev, assistantMessage]);
     } catch (error) {
       console.error("Chatbot error:", error);
-
-      // Add error message
-      const errorMessage: Message = {
+      // Safety net: always answer locally instead of failing.
+      const fallbackMessage: Message = {
         id: (Date.now() + 2).toString(),
         role: "assistant",
-        content:
-          "I apologize, but I'm having trouble processing your request. Please try again or contact us through the Contact page for immediate assistance.",
+        content: getLocalChatReply(inputValue),
         timestamp: new Date(),
       };
 
-      setMessages((prev) => [...prev, errorMessage]);
+      setMessages((prev) => [...prev, fallbackMessage]);
     } finally {
       setIsLoading(false);
     }
@@ -138,7 +208,7 @@ const Chatbot = () => {
       {isOpen && (
         <div className="fixed bottom-24 right-6 z-40 w-96 max-w-[calc(100vw-2rem)] rounded-2xl bg-white shadow-2xl flex flex-col max-h-[600px] border border-border/50">
           {/* Header */}
-          <div className="gradient-rainbow-soft text-white p-4 rounded-t-2xl flex items-center justify-between">
+          <div className="gradient-candy-fusion text-white p-4 rounded-t-2xl flex items-center justify-between">
             <div>
               <h3 className="font-bold text-lg">Dalphina Academy</h3>
               <p className="text-sm text-white/90">Ask me anything about our courses</p>
@@ -231,3 +301,4 @@ const Chatbot = () => {
 };
 
 export default Chatbot;
+

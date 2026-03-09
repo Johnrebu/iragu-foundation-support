@@ -146,4 +146,24 @@
   .gradient-rainbow-soft {
     background-image: linear-gradient(145deg, hsl(14 92% 58%) 0%, hsl(318 74% 58%) 45%, hsl(148 58% 45%) 100%);
   }
+
+  .gradient-sunset-pop {
+    background-image: linear-gradient(135deg, #ff7a18 0%, #ff4d6d 38%, #ff9f1c 68%, #ffd166 100%);
+  }
+
+  .gradient-mint-burst {
+    background-image: linear-gradient(135deg, #06d6a0 0%, #2ec4b6 35%, #ff9f1c 72%, #ef476f 100%);
+  }
+
+  .gradient-candy-fusion {
+    background-image: linear-gradient(140deg, #ff4d6d 0%, #f15bb5 32%, #9b5de5 62%, #00bbf9 100%);
+  }
+
+  .gradient-citrus-wave {
+    background-image: linear-gradient(140deg, #f77f00 0%, #fcbf49 30%, #06d6a0 62%, #118ab2 100%);
+  }
+
+  .gradient-garden-light {
+    background-image: linear-gradient(145deg, #06d6a0 0%, #80ed99 34%, #ffd166 65%, #ff7a18 100%);
+  }
 }

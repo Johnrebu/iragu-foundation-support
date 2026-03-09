@@ -31,7 +31,7 @@ const Courses = () => {
   return (
     <Layout>
       {/* Header */}
-      <section className="gradient-rainbow relative overflow-hidden py-20 text-primary-foreground md:py-24">
+      <section className="gradient-mint-burst relative overflow-hidden py-20 text-primary-foreground md:py-24">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(255,255,255,0.35),transparent_28%),radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.24),transparent_30%),radial-gradient(circle_at_50%_95%,rgba(255,207,92,0.3),transparent_28%)]" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -95,7 +95,7 @@ const Courses = () => {
             >
               <h2 className="mb-6 text-3xl font-extrabold text-foreground">The Tri-Strokes Method</h2>
               <Card className="overflow-hidden border border-border/70 bg-card/90 shadow-lg">
-                <div className="gradient-rainbow-soft p-6 text-primary-foreground">
+                <div className="gradient-garden-light p-6 text-primary-foreground">
                   <h3 className="mb-2 text-xl font-extrabold">How It Works</h3>
                   <p className="text-primary-foreground/80 text-sm">Every letter is broken down into three fundamental stroke types</p>
                 </div>
@@ -214,7 +214,7 @@ const Courses = () => {
             className="max-w-5xl mx-auto"
           >
             <Card className="overflow-hidden border border-border/70 bg-card/90 shadow-lg">
-              <div className="gradient-rainbow-soft p-6 text-primary-foreground md:p-8">
+              <div className="gradient-citrus-wave p-6 text-primary-foreground md:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <p className="text-primary-foreground/75 text-xs uppercase tracking-widest mb-2">Program PDF</p>
@@ -253,7 +253,7 @@ const Courses = () => {
       </ScrollSection>
 
       {/* CTA */}
-      <ScrollSection className="gradient-rainbow-alt relative overflow-hidden py-14 text-center text-white md:py-16">
+      <ScrollSection className="gradient-candy-fusion relative overflow-hidden py-14 text-center text-white md:py-16">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(255,255,255,0.22),transparent_30%),radial-gradient(circle_at_78%_8%,rgba(255,255,255,0.2),transparent_28%)]" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-extrabold">Start Your Transformation</h2>
