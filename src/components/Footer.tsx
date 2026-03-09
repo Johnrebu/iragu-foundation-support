@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Facebook, Instagram } from "lucide-react";
 import logo from "@/assets/dalphina-logo.jpeg";
 
 const Footer = () => {
@@ -58,6 +58,31 @@ const Footer = () => {
                 <a href="mailto:dalphinaacademy@gmail.com" className="transition-colors hover:text-primary-foreground">
                   dalphinaacademy@gmail.com
                 </a>
+              </div>
+              <div className="pt-1">
+                <p className="mb-2 text-sm font-semibold text-primary-foreground">Follow Us</p>
+                <div className="flex items-center gap-4">
+                  <a
+                    href="https://www.facebook.com/profile.php?id=61559602059947"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Facebook"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-primary-foreground"
+                  >
+                    <Facebook size={16} className="shrink-0" />
+                    Facebook
+                  </a>
+                  <a
+                    href="https://www.instagram.com/dalphinaacademy?igsh=ajIwNDdrdjExeGF4"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Instagram"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-primary-foreground"
+                  >
+                    <Instagram size={16} className="shrink-0" />
+                    Instagram
+                  </a>
+                </div>
               </div>
             </div>
           </div>
