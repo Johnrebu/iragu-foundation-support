@@ -12,6 +12,7 @@ interface Message {
 }
 
 const CHATBOT_ENDPOINTS = ["/api/chatbot", "/.netlify/functions/chatbot"];
+const USE_REMOTE_CHATBOT = import.meta.env.VITE_USE_REMOTE_CHATBOT === "true";
 
 const LOCAL_FAQS: Array<{ keywords: string[]; answer: string }> = [
   {
@@ -102,6 +103,17 @@ const Chatbot = () => {
     setIsLoading(true);
 
     try {
+      if (!USE_REMOTE_CHATBOT) {
+        const localMessage: Message = {
+          id: (Date.now() + 1).toString(),
+          role: "assistant",
+          content: getLocalChatReply(inputValue),
+          timestamp: new Date(),
+        };
+        setMessages((prev) => [...prev, localMessage]);
+        return;
+      }
+
       const requestBody = JSON.stringify({
         userMessage: inputValue,
         messages: messages
@@ -131,7 +143,9 @@ const Chatbot = () => {
           continue;
         } catch (networkError) {
           lastError = `${endpoint} network error`;
-          console.error("Chatbot endpoint network error:", networkError);
+          if (USE_REMOTE_CHATBOT) {
+            console.error("Chatbot endpoint network error:", networkError);
+          }
         }
       }
 
