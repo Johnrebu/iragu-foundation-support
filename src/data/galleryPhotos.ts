@@ -24,6 +24,34 @@ import photo23 from "@/assets/gallery/photo-23.jpeg";
 import photo24 from "@/assets/gallery/photo-24.jpeg";
 import photo25 from "@/assets/gallery/photo-25.jpeg";
 
+export {
+  photo01,
+  photo02,
+  photo03,
+  photo04,
+  photo05,
+  photo06,
+  photo07,
+  photo08,
+  photo09,
+  photo10,
+  photo11,
+  photo12,
+  photo13,
+  photo14,
+  photo15,
+  photo16,
+  photo17,
+  photo18,
+  photo19,
+  photo20,
+  photo21,
+  photo22,
+  photo23,
+  photo24,
+  photo25,
+};
+
 export const homePhotos = [photo01, photo02, photo03, photo04, photo05, photo06];
 export const aboutPhotos = [photo07, photo08, photo09, photo10, photo11, photo12];
 export const coursePhotos = [photo13, photo14, photo15, photo16, photo17, photo18, photo19];

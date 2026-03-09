@@ -124,6 +124,41 @@ const Courses = () => {
         </div>
       </ScrollSection>
 
+      <ScrollSection className="py-16 bg-muted/50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="text-center mb-10"
+          >
+            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground">Program Visuals</h2>
+            <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
+              Snapshot highlights from real Impressive Font+ training sessions.
+            </p>
+          </motion.div>
+
+          <div className="grid gap-5 md:grid-cols-3 max-w-6xl mx-auto">
+            {coursePhotos.slice(0, 3).map((photo, i) => (
+              <motion.div
+                key={photo}
+                custom={i + 1}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+              >
+                <Card className="overflow-hidden border border-border/70 bg-card/90 shadow-sm">
+                  <img src={photo} alt={`Impressive Font plus session ${i + 1}`} className="h-56 w-full object-cover" />
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </ScrollSection>
+
       {/* Program Structure */}
       <ScrollSection className="bg-muted/60 py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">

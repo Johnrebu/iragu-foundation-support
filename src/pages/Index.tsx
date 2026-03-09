@@ -8,6 +8,7 @@ import GalleryMarquee from "@/components/GalleryMarquee";
 import ScrollSection from "@/components/ScrollSection";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { blogPosts } from "@/data/blogPosts";
 import logo from "@/assets/dalphina-logo.jpeg";
 import { homePhotos } from "@/data/galleryPhotos";
 
@@ -248,6 +249,46 @@ const Index = () => {
         </div>
       </ScrollSection>
 
+      <ScrollSection className="bg-muted/50 py-16 md:py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="mb-10 text-center"
+          >
+            <h2 className="text-3xl font-extrabold text-foreground md:text-4xl">Learning in Action</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+              Real classroom moments from our structured handwriting improvement sessions.
+            </p>
+          </motion.div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {homePhotos.slice(0, 3).map((photo, i) => (
+              <motion.div
+                key={photo}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                custom={i + 1}
+              >
+                <Card className="overflow-hidden border border-border/70 bg-card/90 shadow-sm">
+                  <img src={photo} alt={`Dalphina Academy classroom session ${i + 1}`} className="h-56 w-full object-cover" />
+                  <CardContent className="p-4">
+                    <p className="text-sm text-muted-foreground">
+                      Focused practice with guided correction and measurable improvement.
+                    </p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </ScrollSection>
+
       <ScrollSection className="relative overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(215,88%,42%)_52%,hsl(197,84%,58%)_100%)] py-14 md:py-16">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(255,255,255,0.22),transparent_30%),radial-gradient(circle_at_78%_8%,rgba(255,255,255,0.2),transparent_28%)]" />
         <div className="container mx-auto px-4 text-center sm:px-6 lg:px-8">
@@ -292,6 +333,57 @@ const Index = () => {
           </motion.div>
 
           <GalleryMarquee photos={homePhotos} altPrefix="Dalphina Academy highlight" itemHeightClass="h-72 md:h-80" />
+        </div>
+      </ScrollSection>
+
+      <ScrollSection className="py-16 md:py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="mb-10 text-center"
+          >
+            <h2 className="text-3xl font-extrabold text-foreground md:text-4xl">From Our Blog</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+              Handwriting insights for parents, students, and schools.
+            </p>
+          </motion.div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {blogPosts.slice(0, 3).map((post, i) => (
+              <motion.div
+                key={post.slug}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                custom={i + 1}
+              >
+                <Card className="h-full border border-border/70 bg-card/90 shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
+                  <img src={post.coverImage} alt={post.coverAlt} className="h-44 w-full object-cover" />
+                  <CardContent className="flex h-full flex-col p-6">
+                    <h3 className="text-lg font-bold text-foreground">{post.title}</h3>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
+                    <Link to={`/blogs/${post.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                      Read Article
+                      <ArrowRight size={15} />
+                    </Link>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link to="/blogs">
+              <Button variant="outline" className="h-11 rounded-full px-8">
+                View All Blog Posts
+              </Button>
+            </Link>
+          </div>
         </div>
       </ScrollSection>
 

@@ -135,6 +135,41 @@ const About = () => {
         </div>
       </ScrollSection>
 
+      <ScrollSection className="py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="mb-10 text-center"
+          >
+            <h2 className="text-3xl font-extrabold text-foreground md:text-4xl">Inside Our Sessions</h2>
+            <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
+              A closer look at how students learn stroke control, rhythm, and letter consistency.
+            </p>
+          </motion.div>
+
+          <div className="grid gap-5 md:grid-cols-3 max-w-6xl mx-auto">
+            {aboutPhotos.slice(0, 3).map((photo, i) => (
+              <motion.div
+                key={photo}
+                custom={i + 1}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+              >
+                <Card className="overflow-hidden border border-border/70 bg-card/90 shadow-sm">
+                  <img src={photo} alt={`Dalphina Academy classroom practice ${i + 1}`} className="h-56 w-full object-cover" />
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </ScrollSection>
+
       {/* 4S's Technique */}
       <ScrollSection className="py-16 md:py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">

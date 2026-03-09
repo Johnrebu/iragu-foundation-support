@@ -212,6 +212,41 @@ const Contact = () => {
         </div>
       </ScrollSection>
 
+      <ScrollSection className="bg-muted/50 py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="mb-10 text-center"
+          >
+            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground">Academy Environment</h2>
+            <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
+              A quick preview of our learning atmosphere and student engagement.
+            </p>
+          </motion.div>
+
+          <div className="grid gap-5 md:grid-cols-3 max-w-6xl mx-auto">
+            {contactPhotos.slice(0, 3).map((photo, i) => (
+              <motion.div
+                key={photo}
+                custom={i + 1}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+              >
+                <Card className="overflow-hidden border border-border/70 bg-card/90 shadow-sm">
+                  <img src={photo} alt={`Dalphina Academy contact location photo ${i + 1}`} className="h-56 w-full object-cover" />
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </ScrollSection>
+
       <ScrollSection className="pb-16 md:pb-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
