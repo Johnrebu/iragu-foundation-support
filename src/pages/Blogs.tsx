@@ -37,7 +37,7 @@ const Blogs = () => {
 
   return (
     <Layout>
-      <section className="relative overflow-hidden bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-600 py-20 text-primary-foreground md:py-24">
+      <section className="gradient-rainbow relative overflow-hidden py-20 text-primary-foreground md:py-24">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(255,255,255,0.28),transparent_32%),radial-gradient(circle_at_85%_10%,rgba(255,255,255,0.2),transparent_34%)]" />
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} className="max-w-3xl">

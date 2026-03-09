@@ -6,33 +6,33 @@
 
 @layer base {
   :root {
-    --background: 210 38% 98%;
-    --foreground: 220 24% 12%;
+    --background: 24 70% 98%;
+    --foreground: 20 22% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 24% 12%;
+    --card-foreground: 20 22% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 24% 12%;
+    --popover-foreground: 20 22% 12%;
 
-    --primary: 211 100% 50%;
+    --primary: 14 92% 58%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 197 82% 62%;
-    --secondary-foreground: 220 24% 12%;
+    --secondary: 148 58% 45%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 38% 95%;
-    --muted-foreground: 215 12% 40%;
+    --muted: 28 62% 94%;
+    --muted-foreground: 20 14% 36%;
 
-    --accent: 41 95% 56%;
-    --accent-foreground: 220 24% 12%;
+    --accent: 318 74% 58%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 215 24% 88%;
-    --input: 215 24% 88%;
-    --ring: 211 100% 50%;
+    --border: 20 34% 84%;
+    --input: 20 34% 84%;
+    --ring: 14 92% 58%;
 
     --radius: 1rem;
 
@@ -47,33 +47,33 @@
   }
 
   .dark {
-    --background: 220 28% 8%;
-    --foreground: 210 40% 96%;
+    --background: 18 28% 8%;
+    --foreground: 24 36% 95%;
 
-    --card: 220 26% 12%;
-    --card-foreground: 210 40% 96%;
+    --card: 18 24% 12%;
+    --card-foreground: 24 36% 95%;
 
-    --popover: 220 26% 12%;
-    --popover-foreground: 210 40% 96%;
+    --popover: 18 24% 12%;
+    --popover-foreground: 24 36% 95%;
 
-    --primary: 211 100% 62%;
+    --primary: 14 92% 62%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 197 82% 62%;
-    --secondary-foreground: 220 24% 12%;
+    --secondary: 148 58% 45%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 220 18% 18%;
-    --muted-foreground: 215 16% 68%;
+    --muted: 18 16% 18%;
+    --muted-foreground: 24 18% 68%;
 
-    --accent: 41 95% 56%;
-    --accent-foreground: 220 24% 12%;
+    --accent: 318 74% 60%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 18% 22%;
-    --input: 220 18% 22%;
-    --ring: 211 100% 62%;
+    --border: 18 16% 24%;
+    --input: 18 16% 24%;
+    --ring: 14 92% 62%;
 
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -87,9 +87,9 @@
 
   .dark body {
     background-image:
-      radial-gradient(circle at 0% 0%, hsl(211 100% 62% / 0.14), transparent 34%),
-      radial-gradient(circle at 100% 0%, hsl(197 82% 62% / 0.12), transparent 30%),
-      radial-gradient(circle at 50% 100%, hsl(41 95% 56% / 0.08), transparent 24%);
+      radial-gradient(circle at 0% 0%, hsl(14 92% 62% / 0.2), transparent 34%),
+      radial-gradient(circle at 100% 0%, hsl(318 74% 60% / 0.14), transparent 30%),
+      radial-gradient(circle at 50% 100%, hsl(148 58% 45% / 0.12), transparent 24%);
   }
 }
 
@@ -102,9 +102,9 @@
     @apply bg-background text-foreground font-sans;
     font-family: "DM Sans", "Nunito", sans-serif;
     background-image:
-      radial-gradient(circle at 0% 0%, hsl(211 100% 50% / 0.12), transparent 38%),
-      radial-gradient(circle at 100% 0%, hsl(197 82% 62% / 0.12), transparent 32%),
-      radial-gradient(circle at 50% 100%, hsl(41 95% 56% / 0.1), transparent 28%);
+      radial-gradient(circle at 0% 0%, hsl(14 92% 58% / 0.14), transparent 38%),
+      radial-gradient(circle at 100% 0%, hsl(318 74% 58% / 0.14), transparent 32%),
+      radial-gradient(circle at 50% 100%, hsl(148 58% 45% / 0.14), transparent 28%);
     background-attachment: fixed;
   }
 
@@ -133,5 +133,17 @@
 
   .font-calligraphy-alt {
     font-family: "Alex Brush", "Great Vibes", cursive;
+  }
+
+  .gradient-rainbow {
+    background-image: linear-gradient(140deg, #ff7a18 0%, #ff4d6d 28%, #9d4edd 52%, #06d6a0 78%, #ffd166 100%);
+  }
+
+  .gradient-rainbow-alt {
+    background-image: linear-gradient(135deg, #ef476f 0%, #ff7a18 32%, #ffd166 58%, #06d6a0 82%, #9d4edd 100%);
+  }
+
+  .gradient-rainbow-soft {
+    background-image: linear-gradient(145deg, hsl(14 92% 58%) 0%, hsl(318 74% 58%) 45%, hsl(148 58% 45%) 100%);
   }
 }

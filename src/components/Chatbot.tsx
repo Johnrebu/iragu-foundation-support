@@ -138,7 +138,7 @@ const Chatbot = () => {
       {isOpen && (
         <div className="fixed bottom-24 right-6 z-40 w-96 max-w-[calc(100vw-2rem)] rounded-2xl bg-white shadow-2xl flex flex-col max-h-[600px] border border-border/50">
           {/* Header */}
-          <div className="bg-gradient-to-r from-primary via-blue-500 to-cyan-500 text-white p-4 rounded-t-2xl flex items-center justify-between">
+          <div className="gradient-rainbow-soft text-white p-4 rounded-t-2xl flex items-center justify-between">
             <div>
               <h3 className="font-bold text-lg">Dalphina Academy</h3>
               <p className="text-sm text-white/90">Ask me anything about our courses</p>

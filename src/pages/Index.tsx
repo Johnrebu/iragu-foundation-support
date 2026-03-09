@@ -64,8 +64,8 @@ const fadeUp = {
 const Index = () => {
   return (
     <Layout>
-      <section className="relative isolate overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(215,88%,42%)_45%,hsl(197,84%,58%)_100%)] text-primary-foreground">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(255,255,255,0.25),transparent_30%),radial-gradient(circle_at_82%_8%,rgba(255,255,255,0.2),transparent_35%),radial-gradient(circle_at_50%_95%,rgba(255,205,92,0.24),transparent_30%)]" />
+      <section className="gradient-rainbow relative isolate overflow-hidden text-primary-foreground">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(255,255,255,0.25),transparent_30%),radial-gradient(circle_at_82%_8%,rgba(255,255,255,0.2),transparent_35%),radial-gradient(circle_at_50%_95%,rgba(6,214,160,0.26),transparent_30%)]" />
         <div className="container relative z-10 mx-auto grid min-h-[80vh] items-center gap-10 px-4 py-20 sm:px-6 md:min-h-[86vh] md:py-24 lg:grid-cols-2 lg:px-8">
           <div className="max-w-2xl">
             <motion.div
@@ -214,7 +214,7 @@ const Index = () => {
           >
             <Card className="mx-auto max-w-5xl overflow-hidden border border-border/70 bg-card/90 shadow-xl">
               <div className="grid lg:grid-cols-2">
-                <div className="bg-[linear-gradient(150deg,hsl(var(--primary)),hsl(197,84%,58%))] p-8 text-primary-foreground md:p-10">
+                <div className="gradient-rainbow-soft p-8 text-primary-foreground md:p-10">
                   <h3 className="mb-2 font-serif text-3xl font-extrabold">Impressive Font+</h3>
                   <p className="mb-4 text-sm uppercase tracking-wider text-primary-foreground/70">English Cursive Handwriting</p>
                   <p className="leading-relaxed text-primary-foreground/90">
@@ -289,7 +289,7 @@ const Index = () => {
         </div>
       </ScrollSection>
 
-      <ScrollSection className="relative overflow-hidden bg-[linear-gradient(140deg,hsl(var(--primary))_0%,hsl(215,88%,42%)_52%,hsl(197,84%,58%)_100%)] py-14 md:py-16">
+      <ScrollSection className="gradient-rainbow-alt relative overflow-hidden py-14 md:py-16">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(255,255,255,0.22),transparent_30%),radial-gradient(circle_at_78%_8%,rgba(255,255,255,0.2),transparent_28%)]" />
         <div className="container mx-auto px-4 text-center sm:px-6 lg:px-8">
           <motion.div
