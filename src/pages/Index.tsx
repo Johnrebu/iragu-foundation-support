@@ -11,6 +11,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { blogPosts } from "@/data/blogPosts";
 import logo from "@/assets/dalphina-logo.jpeg";
 import { homePhotos } from "@/data/galleryPhotos";
+import StackedPanels from "@/components/ui/stacked-panels-cursor-intereactive-component";
 
 const stats = [
   { icon: Clock, value: 6, suffix: "", label: "Days Program", note: "Tamil and English" },
