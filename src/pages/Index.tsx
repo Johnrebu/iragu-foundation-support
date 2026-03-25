@@ -130,33 +130,10 @@ const Index = () => {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.55, delay: 0.15 }}
-            className="mx-auto w-full max-w-md"
+            className="mx-auto hidden w-full lg:block"
+            style={{ height: 420 }}
           >
-            <Card className="border border-white/35 bg-white/15 shadow-2xl backdrop-blur-md">
-              <CardContent className="p-6 md:p-8">
-                <div className="flex items-center gap-4">
-                  <img src={logo} alt="Dalphina Academy" className="h-16 w-16 rounded-2xl object-cover ring-2 ring-white/35" />
-                  <div>
-                    <p className="text-sm uppercase tracking-widest text-white/70">Signature Program</p>
-                    <h3 className="font-serif text-2xl font-extrabold text-white">Impressive Font+</h3>
-                  </div>
-                </div>
-
-                <div className="mt-6 space-y-3">
-                  {[
-                    "6 days structured training",
-                    "Tri-strokes methodology",
-                    "Personalized improvement tracking",
-                    "Free teacher training included",
-                  ].map((item) => (
-                    <div key={item} className="flex items-center gap-2 text-white/90">
-                      <CheckCircle2 size={16} className="text-white" />
-                      <span className="text-sm">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <StackedPanels />
           </motion.div>
         </div>
       </section>
